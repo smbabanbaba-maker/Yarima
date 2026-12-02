@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy.html"
+    },
+    {
       "source": "/admin",
       "destination": "/index.html"
     },
