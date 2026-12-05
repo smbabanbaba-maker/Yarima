@@ -1986,3 +1986,18 @@ button,input,select,textarea{font:inherit}button{transition:background-color .16
 @media(max-width:650px){.yr-home-intro{grid-template-columns:minmax(0,1fr) 98px;min-height:184px;padding:20px 17px;border-radius:18px;gap:2px}.yr-home-intro h1{font-size:clamp(21px,5.5vw,27px);letter-spacing:-.8px;margin:10px 0}.yr-home-intro-copy>p{font-size:10px;line-height:1.55}.yr-home-intro-chips{margin-top:13px;gap:6px}.yr-home-intro-chips span{padding:6px 8px;font-size:8px}.yr-home-intro-chips svg{width:12px;height:12px}.yr-home-kicker{font-size:8px;letter-spacing:1.2px}.yr-home-intro-visual{height:150px;transform:scale(.52);transform-origin:center center}.yr-home-section-heading h2{font-size:18px}.yr-home-section-aside{font-size:9px}}
 @media(max-width:380px){.yr-home-intro{grid-template-columns:minmax(0,1fr) 60px;padding:17px 12px}.yr-home-intro h1{font-size:20px}.yr-home-intro-visual{transform:scale(.4)}.yr-home-intro-chips span:last-child{display:none}}
 @media(prefers-reduced-motion:reduce){.yr-home-intro *, .yr-home-intro-copy,.yr-home-intro-visual{animation:none!important;transition:none!important}.home-quick-grid .quick-card,.home-services-section .service-tile,.home-hero .balance-card{transition:none!important}}
+
+
+/* Added service screens: reuse the existing airtime visual system. */
+.yr-added-service form{display:flex;flex-direction:column;gap:12px;min-width:0}
+.yr-added-service .field-label{margin:12px 0 0;text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:700}
+.yr-added-service select,.yr-added-service textarea{width:100%;box-sizing:border-box;border:1px solid #dce4ee!important;border-radius:14px;background:#fff!important;color:#071b3a!important;padding:15px;font:inherit;min-height:52px}
+.yr-added-service .input-wrap{width:100%;box-sizing:border-box}
+.yr-added-service .input-wrap input{min-width:0;width:100%}
+.yr-added-service select:focus,.yr-added-service textarea:focus,.yr-added-service .input-wrap:focus-within{outline:none;border-color:#119e65!important;box-shadow:0 0 0 3px #119e6518}
+.yr-added-service .btn-primary{background:linear-gradient(100deg,#06c477,#43e79a)!important;color:#071b3a!important;border:0!important;min-height:48px}
+.yr-added-service .btn-primary:disabled{opacity:.55;cursor:not-allowed}
+.yr-added-service .bill-back-button{align-self:flex-start;background:#fff!important;color:#071b3a!important;border:1px solid #dce4ee!important;margin-top:4px}
+.yr-added-service .safe-note{line-height:1.5;text-align:center}
+.app-shell:has(.yr-added-service) footer{background:#fff!important;color:#64748b!important}
+@media(max-width:650px){.yr-added-service form{gap:9px}.yr-added-service .field-label{font-size:10px}.yr-added-service select,.yr-added-service textarea{font-size:14px;min-height:46px}.yr-added-service .bill-back-button{width:100%;justify-content:center}.yr-added-service .safe-note{font-size:11px}}
