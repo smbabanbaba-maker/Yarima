@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/mele-plans",
+      "destination": "/api/vtu-plans?provider=mele"
+    },
+    {
       "source": "/privacy-policy",
       "destination": "/privacy-policy.html"
     },
