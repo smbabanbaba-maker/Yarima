@@ -1,6 +1,8 @@
+import meleHandler from '../lib/mele-plans-handler.js';
 import {ensureSchema,json,currentUser} from '../lib/db.js';
 const allowed=new Set(['mtn','airtel','glo','t2mobile','smile']);
 export default async function handler(req,res){
+ if(req.query?.provider==='mele')return meleHandler(req,res);
  if(req.method!=='GET'){res.setHeader('Allow','GET');return json(res,405,{error:'Method not allowed'});}
  try{
   await ensureSchema();if(!await currentUser(req))return json(res,401,{error:'Please sign in.'});
