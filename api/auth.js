@@ -32,7 +32,7 @@ if(action==='forgot-password'){
 if(action==='reset-password'){
  const token=String(b.token||''),password=String(b.password||'');
  if(!/^[a-f0-9]{64}$/.test(token))return json(res,400,{error:'Invalid recovery link.'});
- if(password.length<10||password.length>128)return json(res,400,{error:'New password must contain at least 10 characters.'});
+ if(!/^[0-9]{6}$/.test(password))return json(res,400,{error:'Use exactly 6 digits for your new password.'});
  const tokenHash=createHash('sha256').update(token).digest('hex');
  const rows=await sql`DELETE FROM yarima_app.password_resets WHERE token_hash=${tokenHash} AND expires_at>now() RETURNING user_id`;
  if(!rows[0])return json(res,400,{error:'Recovery link has expired or was already used.'});
@@ -48,7 +48,7 @@ if(fullName.length<2||fullName.length>100)return json(res,400,{error:'Enter your
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254)return json(res,400,{error:'Enter a valid email address.'});
 if(!/^[a-z][a-z0-9_]{2,29}$/.test(username))return json(res,400,{error:'Username must be 3-30 characters, start with a letter, and contain only letters, numbers or underscores.'});
 if(phone&&!/^0\d{10}$/.test(phone))return json(res,400,{error:'Phone number must be 11 digits or leave it blank.'});
-if(password.length<6||password.length>128)return json(res,400,{error:'Password ɗinka ya kasance aƙalla haruffa 6.'});
+if(!/^[0-9]{6}$/.test(password))return json(res,400,{error:'Password ɗinka ya zama lambobi 6 kawai.'});
 if(!/^\d{4}$/.test(pin))return json(res,400,{error:'Create a 4-digit purchase PIN.'});
 let rows;try{rows=await sql`INSERT INTO yarima_app.users(full_name,email,username,phone,password_hash,pin_hash) VALUES(${fullName},${email},${username},${phone||null},${await hashPassword(password)},${await hashPassword(pin)}) RETURNING id,full_name,email,username,phone,created_at`;}catch(e){if(e.code==='23505')return json(res,409,{error:'An account with that email, username or phone already exists.'});throw e;}
 const u=rows[0];await sql`INSERT INTO yarima_app.wallets(user_id) VALUES(${u.id})`;const token=randomBytes(32).toString('base64url');await sql`INSERT INTO yarima_app.sessions(user_id,token_hash,expires_at) VALUES(${u.id},${createHash('sha256').update(token).digest('hex')},now()+interval '30 days')`;await sql`INSERT INTO yarima_app.audit_logs(user_id,action) VALUES(${u.id},'account.registered')`;setCookie(res,token,2592000);return json(res,201,{user:publicUser(u)});}
