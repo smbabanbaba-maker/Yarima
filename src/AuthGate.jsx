@@ -2,7 +2,14 @@ import React,{useState} from 'react';
 import {ShieldCheck,Mail,Lock,UserRound,Phone,ArrowRight,Eye,EyeOff,Wifi,CheckCircle2,Sparkles} from 'lucide-react';
 
 export default function AuthGate({onAuth,initialMode='login',onBack}){
- const [mode,setMode]=useState(new URLSearchParams(window.location.search).has('reset')?'reset':initialMode);
+ const [recoveryToken]=useState(()=>{
+  const raw=new URLSearchParams(window.location.search).get('reset')||'';
+  // Earlier plain-text emails could attach the literal newline and next word to the URL.
+  const match=/^([a-f0-9]{64})(?:\\n(?:If)?)?$/.exec(raw);
+  return match?.[1]||'';
+ });
+ const invalidLink=initialMode==='reset'&&!recoveryToken;
+ const [mode,setMode]=useState(invalidLink?'forgot':initialMode);
  const [fullName,setFullName]=useState('');
  const [email,setEmail]=useState('');
  const [username,setUsername]=useState('');
@@ -13,13 +20,13 @@ export default function AuthGate({onAuth,initialMode='login',onBack}){
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState(''); const [authAlert,setAuthAlert]=useState(null);
  const [show,setShow]=useState(false);
- const [notice,setNotice]=useState('');
+ const [notice,setNotice]=useState(invalidLink?'This recovery link is incomplete. Request a new link below.':'');
 
  async function submit(e){
   e.preventDefault();
   if(mode==='forgot'||mode==='reset'){
    setBusy(true);setError('');setNotice('');
-   try{const r=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(mode==='forgot'?{action:'forgot-password',identifier:email}:{action:'reset-password',token:new URLSearchParams(window.location.search).get('reset'),password})});const d=await r.json();if(!r.ok)throw Error(d.error||'Unable to reset password');setNotice(d.message||'Request completed.');if(mode==='reset'){window.history.replaceState({},'',window.location.pathname);setMode('login');setPassword('');}}catch(e){setError(e.message)}finally{setBusy(false)}return;
+   try{const r=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(mode==='forgot'?{action:'forgot-password',identifier:email}:{action:'reset-password',token:recoveryToken,password})});const d=await r.json();if(!r.ok){if(mode==='reset'&&r.status===400&&/link/i.test(d.error||'')){setPassword('');setMode('forgot');window.history.replaceState({},'',window.location.pathname+'?forgot=1');}throw Error(d.error||'Unable to reset password');}setNotice(d.message||'Request completed.');if(mode==='reset'){window.history.replaceState({},'',window.location.pathname);setMode('login');setPassword('');}}catch(e){setError(e.message)}finally{setBusy(false)}return;
   }if(mode==='register'&&(!/^\d{4}$/.test(pin)||pin!==confirmPin)){setError('Enter matching 4-digit purchase PINs.');return;}setBusy(true);setError('');
   try{
    const r=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({action:mode,fullName,email,username,phone,password,pin,identifier:email})});
