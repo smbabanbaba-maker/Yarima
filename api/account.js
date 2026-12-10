@@ -5,7 +5,17 @@ const scrypt=promisify(scryptCb);
 async function verifyPassword(p,stored){const [salt,hash]=String(stored||'').split(':');if(!salt||!hash)return false;const key=Buffer.from(await scrypt(p,salt,64));const expected=Buffer.from(hash,'hex');return key.length===expected.length&&timingSafeEqual(key,expected);}
 async function hashPassword(p){const salt=randomBytes(16).toString('hex');return salt+':'+Buffer.from(await scrypt(p,salt,64)).toString('hex');}
 const defaults={transactions:true,security:true,promotions:false};
+import {developerUser,keyDigest} from '../lib/developer.js';
+import {displayCatalog,retailKobo} from '../lib/mele.js';
 export default async function handler(req,res){
+if(req.query?.developer){
+ try{await ensureSchema();const u=await developerUser(req);if(!u)return json(res,401,{error:'Invalid API key'});
+ if(req.method!=='GET')return json(res,405,{error:'GET required'});
+ if(req.query.developer==='plans')return json(res,200,{plans:(await displayCatalog()).map(p=>({...p,price:retailKobo(p.price)/100}))});
+ if(req.query.developer==='wallet'){const [wallet]=await sql`SELECT currency,balance_kobo FROM yarima_app.wallets WHERE user_id=${u.id}`;return json(res,200,{wallet});}
+ return json(res,404,{error:'Unknown resource'});
+ }catch{return json(res,503,{error:'API temporarily unavailable'});}
+}
 if(req.method==='POST' && req.body?.operation==='passkey'){
  const {default:passkeyHandler}=await import('../lib/passkey-handler.js');
  return passkeyHandler(req,res);
@@ -14,6 +24,15 @@ try{await ensureSchema();const u=await currentUser(req);if(!u)return json(res,40
 if(req.method==='GET'){const rows=await sql`SELECT notifications FROM yarima_app.account_preferences WHERE user_id=${u.id} LIMIT 1`;return json(res,200,{notifications:{...defaults,...(rows[0]?.notifications||{})}});}
 if(req.method!=='POST'){res.setHeader('Allow','GET, POST');return json(res,405,{error:'Method not allowed'});}
 const b=req.body&&typeof req.body==='object'?req.body:{};
+if(['issue-api-key','revoke-api-key'].includes(b.action)){
+ if(!['https://alyarimasub.com.ng','https://www.alyarimasub.com.ng'].includes(req.headers.origin))return json(res,403,{error:'Invalid origin'});
+ const [account]=await sql`SELECT password_hash FROM yarima_app.users WHERE id=${u.id}`;
+ if(typeof b.currentPassword!=='string'||b.currentPassword.length>128||!await verifyPassword(b.currentPassword,account.password_hash))return json(res,403,{error:'Check your account password'});
+ if(b.action==='revoke-api-key'){await sql`DELETE FROM yarima_app.developer_keys WHERE user_id=${u.id}`;return json(res,200,{revoked:true});}
+ const key='yr_sk_'+randomBytes(32).toString('hex');
+ await sql`INSERT INTO yarima_app.developer_keys(user_id,digest) VALUES(${u.id},${keyDigest(key)}) ON CONFLICT(user_id) DO UPDATE SET digest=EXCLUDED.digest`;
+ return json(res,200,{key});
+}
 if(b.action==='update-profile'){
 const fullName=String(b.fullName||'').trim().replace(/\s+/g,' '),email=String(b.email||'').trim().toLowerCase(),phone=String(b.phone||'').replace(/[^0-9]/g,''),current=String(b.currentPassword||'');
 if(fullName.length<2||fullName.length>100)return json(res,400,{error:'Sunan cikakken suna ya kasance tsakanin haruffa 2 zuwa 100.'});

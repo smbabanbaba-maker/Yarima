@@ -1,6 +1,22 @@
 {
   "rewrites": [
     {
+      "source": "/api/v1/wallet",
+      "destination": "/api/account?developer=wallet"
+    },
+    {
+      "source": "/api/v1/plans",
+      "destination": "/api/account?developer=plans"
+    },
+    {
+      "source": "/api/v1/purchase",
+      "destination": "/api/purchase?developer=purchase"
+    },
+    {
+      "source": "/api/mele-webhook",
+      "destination": "/api/vtu-webhook?provider=mele"
+    },
+    {
       "source": "/api/mele-plans",
       "destination": "/api/vtu-plans?provider=mele"
     },

@@ -4,13 +4,26 @@ const scrypt=promisify(scryptCb);
 async function checkPin(pin,stored){const [salt,hash]=String(stored||'').split(':');if(!salt||!hash)return false;const expected=Buffer.from(hash,'hex');const actual=Buffer.from(await scrypt(pin,salt,64));return expected.length===actual.length&&timingSafeEqual(expected,actual);}
 
 import {sql,ensureSchema,json,currentUser} from '../lib/db.js';
+import {meleLive,melePlans,meleStatus,retailKobo} from '../lib/mele.js';
+import {settleOrder} from '../lib/order-settlement.js';
+import {developerUser} from '../lib/developer.js';
 const networks=new Set(['mtn','airtel','glo','t2mobile']);
 export default async function handler(req,res){
- if(req.method==='GET'){try{await ensureSchema();const u=await currentUser(req);if(!u)return json(res,401,{error:'Please sign in.'});const ref=String(req.query?.reference||'');if(!/^[a-f0-9-]{36}$/i.test(ref))return json(res,400,{error:'Invalid reference.'});const rows=await sql`SELECT status,reference,updated_at FROM yarima_app.orders WHERE user_id=${u.id} AND reference=${ref} LIMIT 1`;if(!rows[0])return json(res,404,{error:'Transaction not found.'});res.setHeader('Cache-Control','no-store');return json(res,200,{reference:rows[0].reference,status:rows[0].status,updatedAt:rows[0].updated_at});}catch(e){console.error('Purchase status error',e?.message||e);return json(res,503,{error:'Status temporarily unavailable.'});}}
+ const developer=req.query?.developer==='purchase';
+ const authenticate=developer?developerUser:currentUser;
+ if(req.method==='GET'){try{await ensureSchema();const u=await authenticate(req);if(!u)return json(res,401,{error:'Please sign in.'});const ref=String(req.query?.reference||'');if(!/^[a-f0-9-]{36}$/i.test(ref))return json(res,400,{error:'Invalid reference.'});const rows=await sql`SELECT provider,status,reference,updated_at FROM yarima_app.orders WHERE user_id=${u.id} AND reference=${ref} LIMIT 1`;if(!rows[0])return json(res,404,{error:'Transaction not found.'});if(rows[0].provider==='MELE'&&['pending','processing'].includes(rows[0].status)){
+ try{
+  const reply=await meleLive('/transaction/status?ref='+encodeURIComponent(ref));
+  if(reply.ok){const status=meleStatus(await reply.json(),ref);if(status!=='pending'){await settleOrder(ref,'MELE',status,ref);const [actual]=await sql`SELECT status,updated_at FROM yarima_app.orders WHERE reference=${ref}`;Object.assign(rows[0],actual);}}
+ }catch{ /* Retry on the next poll or signed webhook. */ }
+ }res.setHeader('Cache-Control','no-store');return json(res,200,{reference:rows[0].reference,status:rows[0].status,updatedAt:rows[0].updated_at});}catch(e){console.error('Purchase status error',e?.message||e);return json(res,503,{error:'Status temporarily unavailable.'});}}
  if(req.method!=='POST'){res.setHeader('Allow','GET, POST');return json(res,405,{error:'Method not allowed'});}
- if(process.env.VTU_PURCHASES_ENABLED!=='true')return json(res,503,{error:'Purchases are temporarily unavailable. No wallet debit was made.'});
+ const mele=req.body?.kind==='data'&&/^mele:[0-9]+$/.test(req.body?.variationCode||'');
+ const provider=mele?'MELE':'VTU.ng';
+ if(!mele&&process.env.VTU_PURCHASES_ENABLED!=='true')return json(res,503,{error:'Purchases are temporarily unavailable. No wallet debit was made.'});
  const origin=String(req.headers.origin||'');
- try{if(!origin||new URL(origin).host!==req.headers.host||new URL(origin).protocol!=='https:')return json(res,403,{error:'Invalid origin'});}catch{return json(res,403,{error:'Invalid origin'});}
+ try{if(!developer&&(!origin||new URL(origin).host!==req.headers.host||new URL(origin).protocol!=='https:'))return json(res,403,{error:'Invalid origin'});}catch{return json(res,403,{error:'Invalid origin'});}
+ if(developer&&!req.body?.requestId)return json(res,400,{error:'A UUID requestId is required'});
  const kind=String(req.body?.kind||'');const network=String(req.body?.network||'').toLowerCase();const phone=String(req.body?.phone||'');
  if(!['data','airtime'].includes(kind)||!networks.has(network)||!/^0[789][01]\d{8}$/.test(phone))return json(res,400,{error:'Invalid purchase details'});
  const code=String(req.body?.variationCode||'');
@@ -18,10 +31,10 @@ export default async function handler(req,res){
  const amount=Number(req.body?.amount);
  if(kind==='airtime'&&(!Number.isSafeInteger(amount)||amount<100||amount>50000))return json(res,400,{error:'Invalid airtime amount'});
  const key=process.env.VTU_NG_SECRET_KEY||'';
- if(!/^vtu_sk_(live|test)_/.test(key))return json(res,503,{error:'Purchase service is not configured'});
+ if(!mele&&!/^vtu_sk_(live|test)_/.test(key))return json(res,503,{error:'Purchase service is not configured'});
  const base=key.startsWith('vtu_sk_test_')?'https://sandbox.vtu.ng/v1':'https://api.vtu.ng/v1';
  try{
-  await ensureSchema();const user=await currentUser(req);if(!user)return json(res,401,{error:'Please sign in'});
+  await ensureSchema();const user=await authenticate(req);if(!user)return json(res,401,{error:'Please sign in'});
   const biometric=!!req.body?.passkeyToken;
   if(biometric){const {consumePurchaseGrant}=await import('../lib/passkeys.js');if(!await consumePurchaseGrant(req,user,req.body.passkeyToken,req.body))return json(res,401,{error:'Biometric approval expired. Verify again.'});}else{
   const pin=String(req.body?.pin||'');if(!/^\d{4}$/.test(pin))return json(res,400,{error:'Enter your 4-digit purchase PIN.'});
@@ -31,7 +44,14 @@ export default async function handler(req,res){
   await sql`UPDATE yarima_app.users SET pin_attempts=0,pin_locked_until=NULL WHERE id=${user.id}`;
   }
   let priceKobo=amount*100;let name='Airtime';
-  if(kind==='data'){
+  let costKobo=null,melePlan;
+  if(mele){
+   const id=Number(code.slice(5));
+   const normalized=n=>['t2','9mobile','t2mobile'].includes(n.toLowerCase())?'t2mobile':n.toLowerCase();
+   melePlan=(await melePlans('live')).find(p=>p.id===id&&normalized(p.network)===network);
+   if(!melePlan)return json(res,409,{error:'Bundle unavailable. Select a current plan.'});
+   costKobo=Math.round(melePlan.price*100);priceKobo=retailKobo(melePlan.price);name=melePlan.name;
+  }else if(kind==='data'){
    const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),9000);let response;
    try{response=await fetch(base+'/bills/data-plans?network='+encodeURIComponent(network),{headers:{Authorization:'Bearer '+key,Accept:'application/json'},signal:controller.signal})}finally{clearTimeout(timer)}
    if(!response.ok)return json(res,503,{error:'Unable to verify bundle price. No debit was made'});
@@ -40,9 +60,12 @@ export default async function handler(req,res){
    if(!plan||!Number.isSafeInteger(Math.round(Number(plan.amount)*100))||Number(plan.amount)<=0)return json(res,409,{error:'Bundle unavailable. No debit was made'});
    priceKobo=Math.round(Number(plan.amount)*100);name=String(plan.name||code).slice(0,120);
   }
-  if(!Number.isSafeInteger(priceKobo)||priceKobo<10000||priceKobo>10000000)return json(res,400,{error:'Invalid purchase amount'});
-  if(biometric&&priceKobo!==Math.round(Number(req.body.amount)*100))return json(res,409,{error:'Price changed. Review the latest price before purchasing.'});
-  const ref=randomUUID();
+  if(!Number.isSafeInteger(priceKobo)||priceKobo<1||priceKobo>10000000)return json(res,400,{error:'Invalid purchase amount'});
+  if(priceKobo!==Math.round(Number(req.body.amount)*100))return json(res,409,{error:'Price changed. Review the latest price before purchasing.'});
+  const ref=req.body?.requestId??randomUUID();
+  if(typeof ref!=='string'||!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(ref))return json(res,400,{error:'Invalid request ID'});
+  const [existing]=await sql`SELECT status FROM yarima_app.orders WHERE reference=${ref} AND user_id=${user.id}`;
+  if(existing)return json(res,200,{reference:ref,status:existing.status});
   const reserved=await sql`
    WITH debited AS (
     UPDATE yarima_app.wallets SET balance_kobo=balance_kobo-${priceKobo},updated_at=now()
@@ -50,12 +73,22 @@ export default async function handler(req,res){
     RETURNING id,user_id,balance_kobo
    ), logged AS (
     INSERT INTO yarima_app.transactions(user_id,wallet_id,reference,type,category,amount_kobo,balance_before_kobo,balance_after_kobo,status,description,provider)
-    SELECT user_id,id,${ref},'debit',${kind},${priceKobo},balance_kobo+${priceKobo},balance_kobo,'pending',${name},'VTU.ng' FROM debited RETURNING id
+    SELECT user_id,id,${ref},'debit',${kind},${priceKobo},balance_kobo+${priceKobo},balance_kobo,'pending',${name},${provider} FROM debited RETURNING id
    ), ordered AS (
-    INSERT INTO yarima_app.orders(user_id,transaction_id,reference,service_type,network,recipient,product_code,product_name,amount_kobo,status,provider)
-    SELECT ${user.id},id,${ref},${kind},${network},${phone},${kind==='data'?code:null},${name},${priceKobo},'pending','VTU.ng' FROM logged RETURNING id
+    INSERT INTO yarima_app.orders(user_id,transaction_id,reference,service_type,network,recipient,product_code,product_name,amount_kobo,status,provider,provider_response)
+    SELECT ${user.id},id,${ref},${kind},${network},${phone},${kind==='data'?code:null},${name},${priceKobo},'pending',${provider},${JSON.stringify({costKobo})}::jsonb FROM logged RETURNING id
    ) SELECT count(*)::int AS count FROM ordered`;
   if(Number(reserved[0]?.count)!==1)return json(res,409,{error:'Insufficient wallet balance or wallet unavailable. No debit was made'});
+  if(mele){
+   let status='pending';
+   try{
+    const response=await meleLive('/data',{network:melePlan.network,phone,plan:melePlan.id,'request-id':ref});
+    if(response.ok)status=meleStatus(await response.json(),ref);
+    else if([400,401,404].includes(response.status))status='failed';
+    if(status!=='pending')await settleOrder(ref,provider,status,ref);
+   }catch{ return json(res,202,{reference:ref,status:'pending'}); }
+   return json(res,status==='pending'?202:status==='successful'?200:409,{reference:ref,status,error:status==='failed'||status==='refunded'?'Provider declined the purchase. Your wallet was refunded.':undefined});
+  }
   const body=kind==='data'?{network,phone,variation_code:code}:{network,phone,amount};
   try{
    const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);let response;
@@ -68,12 +101,7 @@ export default async function handler(req,res){
    }
    // A definitive validation/authentication failure did not submit a purchase.
    if([400,401,403,404,422].includes(response.status)){
-    await sql`WITH claimed AS (
-     UPDATE yarima_app.orders SET status='failed',updated_at=now() WHERE reference=${ref} AND status='pending' RETURNING user_id,amount_kobo
-    ), restored AS (
-     UPDATE yarima_app.wallets w SET balance_kobo=w.balance_kobo+c.amount_kobo,updated_at=now() FROM claimed c WHERE w.user_id=c.user_id RETURNING w.id,w.user_id,w.balance_kobo,c.amount_kobo
-    ) INSERT INTO yarima_app.transactions(user_id,wallet_id,reference,type,category,amount_kobo,balance_before_kobo,balance_after_kobo,status,description,provider)
-    SELECT user_id,id,${ref+'-refund'},'reversal',${kind},amount_kobo,balance_kobo-amount_kobo,balance_kobo,'successful','Purchase rejected - wallet restored','VTU.ng' FROM restored ON CONFLICT(reference) DO NOTHING`;
+    await settleOrder(ref,provider,'failed');
     return json(res,502,{reference:ref,status:'failed',message:'Purchase rejected. Wallet debit reversed.'});
    }
   }catch(e){console.error('Purchase submission uncertain',e?.name||'Error');}

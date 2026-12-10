@@ -7,7 +7,7 @@ export default async function handler(req,res){
   await ensureSchema();const user=await currentUser(req);if(!user)return json(res,401,{error:'Please sign in.'});
   const db=await sql`SELECT 1 AS ok`;
   const key=process.env.VTU_NG_SECRET_KEY||'';
-  const report={database:db[0]?.ok===1?'connected':'unavailable',provider:{configured:!!key,environment:key.startsWith('vtu_sk_live_')?'live':key.startsWith('vtu_sk_test_')?'sandbox':'unknown',authenticated:false,permissions:'unverified'},purchasesEnabled:false};
+  const report={database:db[0]?.ok===1?'connected':'unavailable',provider:{configured:!!key,environment:key.startsWith('vtu_sk_live_')?'live':key.startsWith('vtu_sk_test_')?'sandbox':'unknown',authenticated:false,permissions:'unverified'},purchasesEnabled:process.env.VTU_PURCHASES_ENABLED==='true'};
   if(!/^vtu_sk_(live|test)_/.test(key))return json(res,200,report);
   const base=key.startsWith('vtu_sk_test_')?'https://sandbox.vtu.ng/v1':'https://api.vtu.ng/v1';
   const ctrl=new AbortController();const timeout=setTimeout(()=>ctrl.abort(),8000);
