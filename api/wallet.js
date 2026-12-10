@@ -1,8 +1,10 @@
+import {report} from '../lib/reports.js';
 import {sql,ensureSchema,json,currentUser} from '../lib/db.js';
 export default async function handler(req,res){try{await ensureSchema();if(req.method!=='GET'){res.setHeader('Allow','GET');return json(res,405,{error:'Method not allowed'});}const u=await currentUser(req);if(!u)return json(res,401,{error:'Please sign in.'});if(req.query?.admin==='1'){
 const adminId=String(process.env.YARIMA_ADMIN_USER_ID||'').trim().toLowerCase();
 if(!adminId||String(u.id).toLowerCase()!==adminId)return json(res,403,{error:'You do not have admin access.'});
   const section=String(req.query?.section||'overview');
+  if(section==='analytics')return await report(req,res,u.id,true);
   if(section==='overview'){
    const [users,wallets,tx,orders]=await Promise.all([
     sql`SELECT COUNT(*)::int AS total,COUNT(*) FILTER (WHERE status='active')::int AS active FROM yarima_app.users`,
@@ -40,4 +42,5 @@ if(!adminId||String(u.id).toLowerCase()!==adminId)return json(res,403,{error:'Yo
   }
   return json(res,400,{error:'Unknown section.'});
 }
+if(req.query?.section==='spending')return await report(req,res,u.id);
 const w=await sql`SELECT id,currency,balance_kobo,status FROM yarima_app.wallets WHERE user_id=${u.id} LIMIT 1`;if(!w[0])return json(res,404,{error:'Wallet not found.'});const rows=await sql`SELECT t.id,t.reference,t.type,t.category,t.amount_kobo,t.balance_before_kobo,t.balance_after_kobo,t.status,t.description,t.created_at,o.status AS order_status,o.network,o.recipient,o.product_name,o.provider_reference FROM yarima_app.transactions t LEFT JOIN yarima_app.orders o ON o.transaction_id=t.id AND o.user_id=t.user_id WHERE t.user_id=${u.id} ORDER BY t.created_at DESC LIMIT 100`;return json(res,200,{wallet:{id:w[0].id,currency:w[0].currency,balanceKobo:String(w[0].balance_kobo),status:w[0].status},transactions:rows.map(t=>({id:t.id,reference:t.reference,type:t.type,category:t.category,amountKobo:String(t.amount_kobo),balanceBeforeKobo:String(t.balance_before_kobo),balanceAfterKobo:String(t.balance_after_kobo),status:t.order_status||t.status,description:t.description,network:t.network,recipient:t.recipient,productName:t.product_name,providerReference:t.provider_reference,createdAt:t.created_at}))});}catch(e){console.error('wallet endpoint error',e?.message||e);return json(res,500,{error:'Wallet service is temporarily unavailable.'});}}
