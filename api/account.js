@@ -5,7 +5,12 @@ const scrypt=promisify(scryptCb);
 async function verifyPassword(p,stored){const [salt,hash]=String(stored||'').split(':');if(!salt||!hash)return false;const key=Buffer.from(await scrypt(p,salt,64));const expected=Buffer.from(hash,'hex');return key.length===expected.length&&timingSafeEqual(key,expected);}
 async function hashPassword(p){const salt=randomBytes(16).toString('hex');return salt+':'+Buffer.from(await scrypt(p,salt,64)).toString('hex');}
 const defaults={transactions:true,security:true,promotions:false};
-export default async function handler(req,res){try{await ensureSchema();const u=await currentUser(req);if(!u)return json(res,401,{error:'Ka sake shiga account ɗinka.'});
+export default async function handler(req,res){
+if(req.method==='POST' && req.body?.operation==='passkey'){
+ const {default:passkeyHandler}=await import('../lib/passkey-handler.js');
+ return passkeyHandler(req,res);
+}
+try{await ensureSchema();const u=await currentUser(req);if(!u)return json(res,401,{error:'Ka sake shiga account ɗinka.'});
 if(req.method==='GET'){const rows=await sql`SELECT notifications FROM yarima_app.account_preferences WHERE user_id=${u.id} LIMIT 1`;return json(res,200,{notifications:{...defaults,...(rows[0]?.notifications||{})}});}
 if(req.method!=='POST'){res.setHeader('Allow','GET, POST');return json(res,405,{error:'Method not allowed'});}
 const b=req.body&&typeof req.body==='object'?req.body:{};
