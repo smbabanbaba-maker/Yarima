@@ -22,7 +22,7 @@ if(action==='forgot-password'){
   const url='https://www.alyarimasub.com.ng/?reset='+encodeURIComponent(token);
   let sent=false;
   try{
-   const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:process.env.PASSWORD_RESET_FROM_EMAIL,to:[rows[0].email],subject:'EL YARIMA — Reset your password',text:'Use this secure link to reset your password (expires in 15 minutes): '+url+'\\nIf you did not request this, ignore this email.'})});
+   const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:process.env.PASSWORD_RESET_FROM_EMAIL,to:[rows[0].email],subject:'EL YARIMA — Reset your password',text:['Use this link to reset your password within 15 minutes:',url,'','If you did not request this, ignore this email.'].join('\n'),html:'<p>Use this link within 15 minutes.</p><p><a href="'+url+'">Reset my password</a></p><p>If you did not request this, ignore this email.</p>'})});
    sent=response.ok;
   }catch(e){console.error('Password reset mail delivery failed',e?.name||'Error')}
   if(!sent){await sql`DELETE FROM yarima_app.password_resets WHERE token_hash=${tokenHash}`;return json(res,503,{error:'Unable to send recovery email right now. Try again later.'});}
