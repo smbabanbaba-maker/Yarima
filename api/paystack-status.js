@@ -24,10 +24,12 @@ export default async function handler(req,res){
     if(verified?.status==='success'&&verified?.reference===ref&&verified?.currency==='NGN'&&Number.isSafeInteger(verified?.amount)&&verified.amount===Number(rows[0].amount_kobo)){
      // One atomic SQL statement claims the pending intent and credits once, even if the webhook races.
      await sql`
-      WITH claimed AS (
+      WITH eligible_wallet AS MATERIALIZED (
+      SELECT w.id,w.user_id FROM yarima_app.wallets w JOIN yarima_app.funding_intents i ON i.user_id=w.user_id WHERE i.reference=${ref} AND w.status='active' FOR UPDATE OF w
+     ), claimed AS (
        UPDATE yarima_app.funding_intents f SET status='successful',updated_at=now()
        WHERE f.reference=${ref} AND f.user_id=${user.id} AND f.amount_kobo=${verified.amount} AND f.status='pending'
-       AND EXISTS(SELECT 1 FROM yarima_app.wallets w WHERE w.user_id=f.user_id AND w.status='active')
+       AND EXISTS(SELECT 1 FROM eligible_wallet w WHERE w.user_id=f.user_id)
        RETURNING f.reference,f.user_id,f.amount_kobo
       ), credited AS (
        UPDATE yarima_app.wallets w SET balance_kobo=w.balance_kobo+c.amount_kobo,updated_at=now()

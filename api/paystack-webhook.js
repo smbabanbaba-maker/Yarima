@@ -26,10 +26,12 @@ export default async function handler(req,res){
   await sql`CREATE TABLE IF NOT EXISTS yarima_app.funding_intents(reference TEXT PRIMARY KEY,user_id UUID NOT NULL REFERENCES yarima_app.users(id),amount_kobo BIGINT NOT NULL CHECK(amount_kobo>0),status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','successful')),created_at TIMESTAMPTZ NOT NULL DEFAULT now(),updated_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
   // A single database statement claims the reference exactly once and credits the wallet.
   const result=await sql`
-   WITH claimed AS (
+   WITH eligible_wallet AS MATERIALIZED (
+      SELECT w.id,w.user_id FROM yarima_app.wallets w JOIN yarima_app.funding_intents i ON i.user_id=w.user_id WHERE i.reference=${ref} AND w.status='active' FOR UPDATE OF w
+     ), claimed AS (
     UPDATE yarima_app.funding_intents f SET status='successful',updated_at=now()
     WHERE f.reference=${ref} AND f.amount_kobo=${verified.amount} AND f.status='pending'
-    AND EXISTS(SELECT 1 FROM yarima_app.wallets w WHERE w.user_id=f.user_id AND w.status='active')
+    AND EXISTS(SELECT 1 FROM eligible_wallet w WHERE w.user_id=f.user_id)
     RETURNING f.reference,f.user_id,f.amount_kobo
    ), credited AS (
     UPDATE yarima_app.wallets w SET balance_kobo=w.balance_kobo+c.amount_kobo,updated_at=now()
