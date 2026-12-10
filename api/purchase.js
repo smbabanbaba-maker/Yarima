@@ -1,4 +1,3 @@
-import {consumePurchaseGrant} from '../lib/passkeys.js';
 import {randomUUID,scrypt as scryptCb,timingSafeEqual} from 'node:crypto';
 import {promisify} from 'node:util';
 const scrypt=promisify(scryptCb);
@@ -24,7 +23,7 @@ export default async function handler(req,res){
  try{
   await ensureSchema();const user=await currentUser(req);if(!user)return json(res,401,{error:'Please sign in'});
   const biometric=!!req.body?.passkeyToken;
-  if(biometric){if(!await consumePurchaseGrant(req,user,req.body.passkeyToken,req.body))return json(res,401,{error:'Biometric approval expired. Verify again.'});}else{
+  if(biometric){const {consumePurchaseGrant}=await import('../lib/passkeys.js');if(!await consumePurchaseGrant(req,user,req.body.passkeyToken,req.body))return json(res,401,{error:'Biometric approval expired. Verify again.'});}else{
   const pin=String(req.body?.pin||'');if(!/^\d{4}$/.test(pin))return json(res,400,{error:'Enter your 4-digit purchase PIN.'});
   const pinRows=await sql`SELECT pin_hash,pin_attempts,pin_locked_until FROM yarima_app.users WHERE id=${user.id}`;const pinRow=pinRows[0];if(!pinRow?.pin_hash)return json(res,428,{error:'Set up your purchase PIN before buying.',code:'PIN_SETUP_REQUIRED'});
   if(pinRow.pin_locked_until&&new Date(pinRow.pin_locked_until)>new Date())return json(res,429,{error:'Too many incorrect PIN attempts. Try again in 15 minutes.'});

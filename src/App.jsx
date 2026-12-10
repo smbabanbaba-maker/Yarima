@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import AuthGate from './AuthGate.jsx';
 import {startRegistration,startAuthentication,browserSupportsWebAuthn} from '@simplewebauthn/browser';
 import {Fingerprint} from 'lucide-react';
-async function passkeyRequest(body){const r=await fetch('/api/passkeys',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error||'Passkey verification failed.');return d;}
+async function passkeyRequest(body){const r=await fetch('/api/account',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,operation:'passkey'})});const d=await r.json();if(!r.ok)throw Error(d.error||'Passkey verification failed.');return d;}
 async function verifyDevice(purpose,purchase){const a=await passkeyRequest({action:'authenticate-options',purpose,purchase});const response=await startAuthentication({optionsJSON:a.options});return passkeyRequest({action:'authenticate-verify',purpose,id:a.id,response});}
 import Landing from './Landing.jsx';
 import CopiedServices, {serviceGroups} from './CopiedServices.tsx';
