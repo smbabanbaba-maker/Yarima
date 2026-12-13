@@ -4,7 +4,7 @@ const money=k=>'₦'+(Number(k||0)/100).toLocaleString('en-NG',{minimumFractionD
 const labels={subscriber:'Subscribers',agent:'Agents',vendor:'Vendors'};
 export default function AdminOverview({data,navigate}){
  const community=data.community;
- const shortcuts=[['users','Customers',Users],['transactions','Transactions',ReceiptText],['controls','Services',LayoutGrid],['finance','API Wallet',Wallet]];
+ const shortcuts=[['users','Customers',Users],['transactions','Transactions',ReceiptText],['controls','Services',LayoutGrid],['vtu-wallet','API Wallet',Wallet]];
  return <div className="yr-admin-overview"><section className="yr-admin-welcome"><div><small>EL YARIMA DATA SUB</small><h2>Admin Dashboard</h2><p>Manage customers, wallets, services and transactions from one control center.</p><span><ShieldCheck size={15}/> Secure control panel</span></div><img src="/logo.svg" alt="EL YARIMA"/></section>
  <div className="yr-admin-shortcuts">{shortcuts.map(([id,label,Icon])=><button key={id} onClick={()=>navigate(id)}><Icon size={22}/><b>{label}</b></button>)}</div>
  <h2 className="yr-admin-subheading">Wallet balances</h2><div className="yr-admin-stats">{community.groups.map(g=><article key={g.segment}><Wallet/><span>{labels[g.segment]} wallet</span><strong>{money(g.balance_kobo)}</strong><small>Combined customer balances</small></article>)}<article><Wallet/><span>Referrals wallet</span><strong>Not enabled</strong><small>No separate referral ledger yet</small></article></div>
