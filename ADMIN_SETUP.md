@@ -29,3 +29,8 @@ VTU.ng wallet read using GET /v1/wallet, provider switches, VTU data retail rule
 
 ## Existing API keys
 The API Wallet page reads VTU.ng first and MELE second using server-side environment variables. MELE GET /user response follows https://meledata.ng/developer/docs. Provider balances are not customer liabilities. Do not copy live keys to Preview or test with live wallet funds. Production-only key configuration was confirmed by metadata inspection; key values were not read. A successful Vercel build is not a live API test. Configure the four admin credentials and verify against isolated test data before release.
+
+## Local credential provisioning
+Run `node scripts/setup-admin.mjs` locally from the repository. Enter the intended existing active user UUID and dedicated admin username. The script generates a strong password, scrypt hash and authenticator secret into a private file outside the repository in the operating system temporary directory. Add only the four YARIMA_ADMIN variables to the desired Vercel environment; enroll the Base32 secret in your authenticator. Store the password securely and delete the local plaintext file when finished. Never share it in chat. No credentials or database records are changed automatically.
+
+MELE subscriber/agent/vendor overrides now use server-side segment lookup on catalog and checkout, including developer API. Old global price rules remain fallback defaults. Test all three segments, disabled rules, stale prices, and wholesale cost increases before production.

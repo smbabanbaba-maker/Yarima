@@ -13,7 +13,7 @@ export default async function handler(req,res){
 if(req.query?.developer){
  try{await ensureSchema();const u=await developerUser(req);if(!u)return json(res,401,{error:'Invalid API key'});
  if(req.method!=='GET')return json(res,405,{error:'GET required'});
- if(req.query.developer==='plans')return json(res,200,{plans:await publicMelePlans(await displayCatalog())});
+ if(req.query.developer==='plans')return json(res,200,{plans:await publicMelePlans(await displayCatalog(),u.id)});
  if(req.query.developer==='wallet'){const [wallet]=await sql`SELECT currency,balance_kobo FROM yarima_app.wallets WHERE user_id=${u.id}`;return json(res,200,{wallet});}
  return json(res,404,{error:'Unknown resource'});
  }catch{return json(res,503,{error:'API temporarily unavailable'});}

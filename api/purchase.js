@@ -1,4 +1,4 @@
-import {vtuPurchasePrice,providerEnabled} from '../lib/vtu-controls.js';
+import {vtuPurchasePrice,providerEnabled,customerSegment} from '../lib/vtu-controls.js';
 import {operationalSettings} from '../lib/operations.js';
 import {serviceEnabled,priceControls,effectiveMelePrice} from '../lib/admin-control.js';
 import {randomUUID,scrypt as scryptCb,timingSafeEqual} from 'node:crypto';
@@ -73,7 +73,7 @@ export default async function handler(req,res){
    const normalized=n=>['t2','9mobile','t2mobile'].includes(n.toLowerCase())?'t2mobile':n.toLowerCase();
    melePlan=(await melePlans('live')).find(p=>p.id===id&&normalized(p.network)===network);
    if(!melePlan)return json(res,409,{error:'Bundle unavailable. Select a current plan.'});
-   costKobo=Math.round(melePlan.price*100);priceKobo=effectiveMelePrice(melePlan,await priceControls());if(priceKobo===null)return json(res,409,{error:'Plan unavailable. No debit was made.'});name=melePlan.name;
+   costKobo=Math.round(melePlan.price*100);priceKobo=effectiveMelePrice(melePlan,await priceControls(await customerSegment(user.id)));if(priceKobo===null)return json(res,409,{error:'Plan unavailable. No debit was made.'});name=melePlan.name;
   }else if(kind==='data'){
    const quote=await vtuPurchasePrice(network,code,user.id);
    if(!quote)return json(res,409,{error:'Bundle unavailable. No debit was made'});
