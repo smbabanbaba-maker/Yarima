@@ -12,3 +12,11 @@ Configure securely in Vercel:
 Required acceptance checks: build; customer denial on all admin routes; invalid credentials, repeated OTP, cross-origin POST, expired session; logout; throttle; wallet duplicate reference/concurrency/insufficient funds; audit entries; service controls on customer/developer routes; price overrides and cost increases; responsive UI; existing analytics. No production funds should be used in tests.
 
 Pending: multi-admin roles, order refund workflow, live provider balances/failover, VTU.ng and airtime pricing, payment reconciliation, notifications, support, referral/commission and general settings. No production configuration was changed.
+
+## Phase 2
+
+Added in-app broadcast announcements, customer support ticket submission and admin replies, maintenance purchase/funding pause, funding limits, support contact, read-only provider connectivity checks and provider-confirmed order/payment reconciliation. No new external service credentials are exposed. Existing signed webhooks remain active.
+
+Tests required: matching and mismatching payment references, test/live domain, amount/currency mismatch, repeated verification and webhook race; verify provider order identity and refund only on confirmed failure/refund; ensure maintenance does not stop settlement; check user ticket isolation, notice publishing, input validation and mobile view.
+
+Still pending: multiple admin roles, live provider account balances and failover, VTU.ng/airtime pricing, manual purchase dispatch, referrals/commission, email/push delivery, banners and legal/branding settings. These need separate implementation and provider-specific evidence; do not advertise as complete.

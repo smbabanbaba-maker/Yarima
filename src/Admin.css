@@ -17,3 +17,11 @@
 .yr-admin-action{min-width:170px;max-width:250px;white-space:normal}
 .yr-admin-action form{display:grid;gap:6px;margin-top:8px}
 .yr-admin-action p{white-space:normal;max-width:250px}
+
+.yr-admin-ops form,.yr-customer-support form{display:grid;gap:12px;max-width:520px;margin:15px 0}
+.yr-admin-ops label,.yr-customer-support label{display:grid;gap:6px;font-size:13px;font-weight:700}
+.yr-admin-ops input:not([type=checkbox]),.yr-admin-ops textarea,.yr-customer-support input,.yr-customer-support textarea{padding:10px;border:1px solid var(--line);border-radius:9px;width:100%;font:inherit;resize:vertical}
+.yr-admin-ops button,.yr-customer-support button{background:var(--gold2);color:var(--navy);border:1px solid var(--line);border-radius:8px;padding:10px;font-weight:700}
+.yr-admin-ops-item,.yr-customer-support article{display:grid;gap:7px;border-bottom:1px solid var(--line);padding:15px 0;overflow-wrap:anywhere}
+.yr-admin-ops-item button{justify-self:start}
+.yr-admin-ops-item small{color:var(--muted)}
