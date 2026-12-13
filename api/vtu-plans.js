@@ -1,3 +1,4 @@
+import {serviceEnabled} from '../lib/admin-control.js';
 import meleHandler from '../lib/mele-plans-handler.js';
 import {ensureSchema,json,currentUser} from '../lib/db.js';
 const cached=new Map();
@@ -7,6 +8,7 @@ export default async function handler(req,res){
  if(req.method!=='GET'){res.setHeader('Allow','GET');return json(res,405,{error:'Method not allowed'});}
  try{
   await ensureSchema();if(!await currentUser(req))return json(res,401,{error:'Please sign in.'});
+  if(!await serviceEnabled('data'))return json(res,503,{error:'Data service disabled.'});
   const network=String(req.query?.network||'').toLowerCase();
   if(!allowed.has(network))return json(res,400,{error:'Invalid network.'});
   const key=process.env.VTU_NG_SECRET_KEY;

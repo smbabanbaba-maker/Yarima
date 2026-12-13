@@ -1,3 +1,4 @@
+import {serviceEnabled,priceControls,effectiveMelePrice} from '../lib/admin-control.js';
 import {randomUUID,scrypt as scryptCb,timingSafeEqual} from 'node:crypto';
 import {promisify} from 'node:util';
 const scrypt=promisify(scryptCb);
@@ -48,6 +49,7 @@ export default async function handler(req,res){
  const base=key.startsWith('vtu_sk_test_')?'https://sandbox.vtu.ng/v1':'https://api.vtu.ng/v1';
  try{
   await ensureSchema();const user=await authenticate(req);if(!user)return json(res,401,{error:'Please sign in'});
+  if(!await serviceEnabled(kind))return json(res,503,{error:'Service temporarily disabled. No debit was made.'});
   const biometric=!!req.body?.passkeyToken;
   if(biometric){const {consumePurchaseGrant}=await import('../lib/passkeys.js');if(!await consumePurchaseGrant(req,user,req.body.passkeyToken,req.body))return json(res,401,{error:'Biometric approval expired. Verify again.'});}else{
   const pin=String(req.body?.pin||'');if(!/^\d{4}$/.test(pin))return json(res,400,{error:'Enter your 4-digit purchase PIN.'});
@@ -66,7 +68,7 @@ export default async function handler(req,res){
    const normalized=n=>['t2','9mobile','t2mobile'].includes(n.toLowerCase())?'t2mobile':n.toLowerCase();
    melePlan=(await melePlans('live')).find(p=>p.id===id&&normalized(p.network)===network);
    if(!melePlan)return json(res,409,{error:'Bundle unavailable. Select a current plan.'});
-   costKobo=Math.round(melePlan.price*100);priceKobo=retailKobo(melePlan.price);name=melePlan.name;
+   costKobo=Math.round(melePlan.price*100);priceKobo=effectiveMelePrice(melePlan,await priceControls());if(priceKobo===null)return json(res,409,{error:'Plan unavailable. No debit was made.'});name=melePlan.name;
   }else if(kind==='data'){
    const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),9000);let response;
    try{response=await fetch(base+'/bills/data-plans?network='+encodeURIComponent(network),{headers:{Authorization:'Bearer '+key,Accept:'application/json'},signal:controller.signal})}finally{clearTimeout(timer)}
