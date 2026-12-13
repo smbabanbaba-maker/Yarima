@@ -1,3 +1,4 @@
+import {operationalSettings} from '../lib/operations.js';
 import {serviceEnabled,priceControls,effectiveMelePrice} from '../lib/admin-control.js';
 import {randomUUID,scrypt as scryptCb,timingSafeEqual} from 'node:crypto';
 import {promisify} from 'node:util';
@@ -49,6 +50,7 @@ export default async function handler(req,res){
  const base=key.startsWith('vtu_sk_test_')?'https://sandbox.vtu.ng/v1':'https://api.vtu.ng/v1';
  try{
   await ensureSchema();const user=await authenticate(req);if(!user)return json(res,401,{error:'Please sign in'});
+  if((await operationalSettings()).maintenance)return json(res,503,{error:'Purchases paused for maintenance. No debit was made.'});
   if(!await serviceEnabled(kind))return json(res,503,{error:'Service temporarily disabled. No debit was made.'});
   const biometric=!!req.body?.passkeyToken;
   if(biometric){const {consumePurchaseGrant}=await import('../lib/passkeys.js');if(!await consumePurchaseGrant(req,user,req.body.passkeyToken,req.body))return json(res,401,{error:'Biometric approval expired. Verify again.'});}else{

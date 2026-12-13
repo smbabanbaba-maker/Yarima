@@ -1,3 +1,4 @@
+import {customerOps} from '../lib/operations.js';
 import {publicMelePlans} from '../lib/admin-control.js';
 import {promisify} from 'node:util';
 import {scrypt as scryptCb,randomBytes,timingSafeEqual} from 'node:crypto';
@@ -22,6 +23,7 @@ if(req.method==='POST' && req.body?.operation==='passkey'){
  return passkeyHandler(req,res);
 }
 try{await ensureSchema();const u=await currentUser(req);if(!u)return json(res,401,{error:'Ka sake shiga account ɗinka.'});
+if(req.query?.operations==='1')return await customerOps(req,res,u);
 if(req.method==='GET'){const rows=await sql`SELECT notifications FROM yarima_app.account_preferences WHERE user_id=${u.id} LIMIT 1`;return json(res,200,{notifications:{...defaults,...(rows[0]?.notifications||{})}});}
 if(req.method!=='POST'){res.setHeader('Allow','GET, POST');return json(res,405,{error:'Method not allowed'});}
 const b=req.body&&typeof req.body==='object'?req.body:{};
