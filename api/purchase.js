@@ -123,7 +123,7 @@ export default async function handler(req,res){
     const finalStatus=transaction?.status?.value;
     if(['completed','failed','refunded','cancelled'].includes(finalStatus)){
      const status=finalStatus==='completed'?'successful':finalStatus==='cancelled'?'failed':finalStatus;
-     await settleOrder(ref,provider,status,providerRef);
+     await settleOrder(ref,provider,status,providerRef,transaction?.idempotency_key===ref?vtuConfirmedCost(transaction):null);
      return json(res,status==='successful'?200:409,{reference:ref,status,error:status==='successful'?undefined:'Purchase declined. Wallet refunded.'});
     }
     await sql`UPDATE yarima_app.orders SET status='processing',provider_reference=${providerRef},updated_at=now() WHERE reference=${ref} AND status='pending'`;
