@@ -1,3 +1,4 @@
+import {vtuConfirmedCost} from '../lib/provider-cost.js';
 import {createHmac,timingSafeEqual} from 'node:crypto';
 import {settleOrder} from '../lib/order-settlement.js';
 import {ensureSchema,json} from '../lib/db.js';
@@ -31,7 +32,7 @@ export default async function handler(req,res){
   await ensureSchema();
   // Correlate by our immutable order reference. Never create a credit or debit from a webhook.
   const status=event==='transaction.completed'?'successful':event==='transaction.refunded'?'refunded':event==='transaction.cancelled'?'failed':'failed';
-  await settleOrder(key,'VTU.ng',status,String(d.reference||'').slice(0,150));
+  await settleOrder(key,'VTU.ng',status,String(d.reference||'').slice(0,150),vtuConfirmedCost(d));
   return json(res,200,{ok:true});
  }catch(e){console.error('VTU webhook error',e?.name||'Error');return json(res,503,{error:'Unable to process event'})}
 }

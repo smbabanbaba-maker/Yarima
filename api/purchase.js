@@ -1,3 +1,4 @@
+import {vtuConfirmedCost} from '../lib/provider-cost.js';
 import {vtuPurchasePrice,providerEnabled,customerSegment} from '../lib/vtu-controls.js';
 import {operationalSettings} from '../lib/operations.js';
 import {serviceEnabled,priceControls,effectiveMelePrice} from '../lib/admin-control.js';
@@ -20,9 +21,9 @@ export default async function handler(req,res){
   try{
    const result=await vtuRead('transactions/'+encodeURIComponent(ref)+'?type=bill_payment');
    const tx=result.data||result.transaction;
-   if(tx&&(!tx.idempotency_key||tx.idempotency_key===ref)){
+   if(tx&&tx.idempotency_key===ref){
     const status={completed:'successful',failed:'failed',cancelled:'failed',refunded:'refunded'}[tx.status?.value];
-    if(status){await settleOrder(ref,'VTU.ng',status,tx.reference);const [record]=await sql`SELECT status,updated_at FROM yarima_app.orders WHERE reference=${ref}`;Object.assign(rows[0],record);
+    if(status){await settleOrder(ref,'VTU.ng',status,tx.reference,vtuConfirmedCost(tx));const [record]=await sql`SELECT status,updated_at FROM yarima_app.orders WHERE reference=${ref}`;Object.assign(rows[0],record);
     if(record.status==='successful')delivery=tx.education_exam_pins||tx.metadata?.token||tx.metadata?.electricity_token;}
    }
   }catch{ /* Webhook or later query can finish settlement. */ }
