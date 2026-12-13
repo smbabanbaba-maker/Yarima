@@ -1,20 +1,24 @@
+import {communitySchema,communitySummary} from '../lib/community.js';
+import {opsSchema} from '../lib/operations.js';
 import {adminUser,adminRequest} from '../lib/admin-control.js';
 import {report} from '../lib/reports.js';
 import {sql,ensureSchema,json,currentUser} from '../lib/db.js';
 export default async function handler(req,res){try{await ensureSchema();if(req.query?.admin==='1'){
-if(req.method==='POST'||['session','controls','pricing','payments','resolution','announcements','support','settings','providers'].includes(req.query?.section))return await adminRequest(req,res);
+if(req.method==='POST'||['session','controls','pricing','payments','resolution','announcements','support','settings','providers','community','system-users'].includes(req.query?.section))return await adminRequest(req,res);
 if(req.method!=='GET')return json(res,405,{error:'Method not allowed'});
 const u=await adminUser(req);if(!u)return json(res,401,{error:'Admin sign-in required.'});
   const section=String(req.query?.section||'overview');
   if(section==='analytics')return await report(req,res,u.id,true);
   if(section==='overview'){
-   const [users,wallets,tx,orders]=await Promise.all([
+   await opsSchema();
+   const [users,wallets,tx,orders,community,tickets]=await Promise.all([
     sql`SELECT COUNT(*)::int AS total,COUNT(*) FILTER (WHERE status='active')::int AS active FROM yarima_app.users`,
     sql`SELECT COALESCE(SUM(balance_kobo),0)::text AS total_kobo,COUNT(*)::int AS count FROM yarima_app.wallets`,
     sql`SELECT COUNT(*)::int AS total,COUNT(*) FILTER (WHERE status='pending')::int AS pending,COALESCE(SUM(amount_kobo) FILTER (WHERE type='credit' AND status='successful'),0)::text AS deposits_kobo FROM yarima_app.transactions`,
-    sql`SELECT COUNT(*)::int AS total,COUNT(*) FILTER (WHERE status='pending' OR status='processing')::int AS pending,COUNT(*) FILTER (WHERE status='failed')::int AS failed FROM yarima_app.orders`
+    sql`SELECT COUNT(*)::int AS total,COUNT(*) FILTER (WHERE status='pending' OR status='processing')::int AS pending,COUNT(*) FILTER (WHERE status='failed')::int AS failed FROM yarima_app.orders`,
+    communitySummary(),sql`SELECT count(*) FILTER (WHERE status='open' AND reply IS NULL)::int AS awaiting_reply FROM yarima_app.support_tickets`
    ]);
-   return json(res,200,{users:users[0],wallets:wallets[0],transactions:tx[0],orders:orders[0]});
+   return json(res,200,{users:users[0],wallets:wallets[0],transactions:tx[0],orders:orders[0],community,awaitingReply:tickets[0].awaiting_reply});
   }
   if(section==='finance'){
    const [activity,services,daily,network,balances]=await Promise.all([
@@ -27,7 +31,8 @@ const u=await adminUser(req);if(!u)return json(res,401,{error:'Admin sign-in req
    return json(res,200,{activity:activity[0],services, daily,networks:network,wallets:balances,provider:{name:'VTU.ng',balanceAvailable:false,message:'Provider account balance is not connected. This dashboard must not guess your VTU.ng funds.'}});
   }
   if(section==='users'){
-   const rows=await sql`SELECT u.id,u.full_name,u.username,u.email,u.phone,u.status,u.created_at,COALESCE(w.balance_kobo,0)::text AS balance_kobo,w.status AS wallet_status FROM yarima_app.users u LEFT JOIN yarima_app.wallets w ON w.user_id=u.id ORDER BY u.created_at DESC LIMIT 100`;
+   await communitySchema();
+   const rows=await sql`SELECT u.id,u.full_name,u.username,u.email,u.phone,u.status,u.created_at,COALESCE(w.balance_kobo,0)::text AS balance_kobo,w.status AS wallet_status,COALESCE(s.segment,'subscriber') AS segment FROM yarima_app.users u LEFT JOIN yarima_app.wallets w ON w.user_id=u.id LEFT JOIN yarima_app.customer_segments s ON s.user_id=u.id ORDER BY u.created_at DESC LIMIT 100`;
    return json(res,200,{rows});
   }
   if(section==='transactions'){
