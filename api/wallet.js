@@ -4,7 +4,7 @@ import {adminUser,adminRequest} from '../lib/admin-control.js';
 import {report} from '../lib/reports.js';
 import {sql,ensureSchema,json,currentUser} from '../lib/db.js';
 export default async function handler(req,res){try{await ensureSchema();if(req.query?.admin==='1'){
-if(req.method==='POST'||['session','controls','pricing','payments','resolution','announcements','support','settings','providers','community','system-users','vtu-wallet','vtu-pricing'].includes(req.query?.section))return await adminRequest(req,res);
+if(req.method==='POST'||['session','login-mode','controls','pricing','payments','resolution','announcements','support','settings','providers','community','system-users','vtu-wallet','vtu-pricing'].includes(req.query?.section))return await adminRequest(req,res);
 if(req.method!=='GET')return json(res,405,{error:'Method not allowed'});
 const u=await adminUser(req);if(!u)return json(res,401,{error:'Admin sign-in required.'});
   const section=String(req.query?.section||'overview');
