@@ -42,3 +42,13 @@
 .yr-admin-disclaimer{font-size:12px;color:var(--muted);line-height:1.6}
 .yr-admin-table-head select{padding:7px;border:1px solid var(--line);border-radius:7px;font:inherit;background:var(--white)}
 @media(max-width:760px){.yr-admin-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.yr-admin-welcome{padding:18px}.yr-admin-welcome img{width:48px;height:48px}.yr-admin-activity-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Password changes are separate from business settings and accessible on mobile. */
+.yr-admin-session{flex-wrap:wrap;gap:8px}
+.yr-admin-login .yr-admin-loading{color:#fff}
+.yr-admin-password-actions{display:flex;flex-wrap:wrap;gap:8px}
+.yr-admin-login .yr-admin-password-actions button,.yr-admin-login button.yr-admin-secondary{background:#f0f4fa;color:#071b3a;border:1px solid #dce4ef}
+.yr-admin-password-help{font-size:12px;color:#536278}
+.yr-admin-login [role=alert]{color:#b42318;font-size:13px;overflow-wrap:anywhere}
+.yr-admin-success{color:#147647;font-weight:600;font-size:13px}
+@media(max-width:480px){.yr-admin-session>span:first-child{width:100%;text-align:center}.yr-admin-session button{flex:1}.yr-admin-login form{padding:22px}}

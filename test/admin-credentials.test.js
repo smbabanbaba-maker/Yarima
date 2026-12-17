@@ -15,3 +15,11 @@ test('TOTP agrees with RFC 6238 SHA-1 sample truncated to six digits',()=>{const
 
 import {passwordOnlyEnabled,enrollmentMode,passwordOnlyMarker} from '../lib/admin-credentials.js';
 test('password-only is explicit and cannot be confused with encrypted TOTP',()=>{assert.equal(passwordOnlyEnabled({}),false);assert.equal(passwordOnlyEnabled({YARIMA_ADMIN_PASSWORD_ONLY:'false'}),false);assert.equal(enrollmentMode({YARIMA_ADMIN_PASSWORD_ONLY:'true'}),'password');assert.equal(enrollmentMode({}),'totp');assert.equal(decryptAdminSecret(passwordOnlyMarker,'11111111-1111-4111-8111-111111111111',Buffer.alloc(32)),null);});
+
+import {adminPasswordRecovery,validNewAdminPassword} from '../lib/admin-credentials.js';
+test('operator recovery is branch-scoped, preview-only, expiring and explicitly enabled',()=>{
+const now=1700000000000,hash=makeAdminPasswordHash('A-temporary-strong-password'),value=JSON.stringify({id:'ab'.repeat(32),hash,expires:new Date(now+60000).toISOString()});
+const env={VERCEL_ENV:'preview',VERCEL_GIT_COMMIT_REF:'feature/admin-control-center',YARIMA_ADMIN_EMAIL:'owner@example.com',YARIMA_ADMIN_CREDENTIAL_KEY:'aa'.repeat(32),YARIMA_ADMIN_PASSWORD_ONLY:'true',YARIMA_ADMIN_RECOVERY:value};
+assert.ok(adminPasswordRecovery(env,now));for(const change of [{VERCEL_ENV:'production'},{VERCEL_GIT_COMMIT_REF:'main'},{YARIMA_ADMIN_PASSWORD_ONLY:'false'},{YARIMA_ADMIN_RECOVERY:'bad'},{YARIMA_ADMIN_EMAIL:''},{YARIMA_ADMIN_CREDENTIAL_KEY:''},{YARIMA_ADMIN_TOTP_HEX:'aa'.repeat(20)}])assert.equal(adminPasswordRecovery({...env,...change},now),null);assert.equal(adminPasswordRecovery(env,now+60000),null);
+});
+test('new admin password requires a strong length, matching confirmation and a different value',()=>{assert.equal(validNewAdminPassword('old','123456','123456'),false);assert.equal(validNewAdminPassword('old','a-new-strong-password','wrong'),false);assert.equal(validNewAdminPassword('a-new-strong-password','a-new-strong-password','a-new-strong-password'),false);assert.equal(validNewAdminPassword('old','a-new-strong-password','a-new-strong-password'),true);});
