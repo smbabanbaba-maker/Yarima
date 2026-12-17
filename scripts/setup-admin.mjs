@@ -1,0 +1,20 @@
+// Run locally, not on Vercel. Does not modify any account or remote environment.
+import {randomBytes,scryptSync} from 'node:crypto';
+import {writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {createInterface} from 'node:readline/promises';
+import {stdin,stdout} from 'node:process';
+const rl=createInterface({input:stdin,output:stdout});
+const userId=(await rl.question('Existing active admin user UUID: ')).trim();
+const username=(await rl.question('Dedicated admin username: ')).trim().toLowerCase();
+rl.close();
+if(!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(userId)||!/^[a-z0-9_.-]{3,60}$/.test(username))throw Error('Invalid UUID or username');
+const password=randomBytes(24).toString('base64url'),salt=randomBytes(16).toString('hex'),secret=randomBytes(20);
+const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+const bits=Array.from(secret,b=>b.toString(2).padStart(8,'0')).join('');
+const base32=bits.match(/.{1,5}/g).map(s=>alphabet[parseInt(s.padEnd(5,'0'),2)]).join('');
+const lines=['YARIMA_ADMIN_USER_ID='+userId,'YARIMA_ADMIN_USERNAME='+username,'YARIMA_ADMIN_PASSWORD_HASH='+salt+':'+scryptSync(password,salt,64).toString('hex'),'YARIMA_ADMIN_TOTP_HEX='+secret.toString('hex'),'','ADMIN_PASSWORD='+password,'AUTHENTICATOR_BASE32='+base32].join('\n');
+const file=join(tmpdir(),'yarima-admin-'+randomBytes(8).toString('hex')+'.txt');
+writeFileSync(file,lines+'\n',{flag:'wx',mode:0o600});
+console.log('Private credentials written locally to '+file+'. Store securely, never upload or commit. Add only the four YARIMA_ADMIN variables to the intended Vercel environment.');

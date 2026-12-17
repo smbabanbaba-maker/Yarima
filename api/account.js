@@ -1,3 +1,5 @@
+import {customerOps} from '../lib/operations.js';
+import {publicMelePlans} from '../lib/admin-control.js';
 import {promisify} from 'node:util';
 import {scrypt as scryptCb,randomBytes,timingSafeEqual} from 'node:crypto';
 import {sql,ensureSchema,json,currentUser} from '../lib/db.js';
@@ -11,7 +13,7 @@ export default async function handler(req,res){
 if(req.query?.developer){
  try{await ensureSchema();const u=await developerUser(req);if(!u)return json(res,401,{error:'Invalid API key'});
  if(req.method!=='GET')return json(res,405,{error:'GET required'});
- if(req.query.developer==='plans')return json(res,200,{plans:(await displayCatalog()).map(p=>({...p,price:retailKobo(p.price)/100}))});
+ if(req.query.developer==='plans')return json(res,200,{plans:await publicMelePlans(await displayCatalog(),u.id)});
  if(req.query.developer==='wallet'){const [wallet]=await sql`SELECT currency,balance_kobo FROM yarima_app.wallets WHERE user_id=${u.id}`;return json(res,200,{wallet});}
  return json(res,404,{error:'Unknown resource'});
  }catch{return json(res,503,{error:'API temporarily unavailable'});}
@@ -21,6 +23,7 @@ if(req.method==='POST' && req.body?.operation==='passkey'){
  return passkeyHandler(req,res);
 }
 try{await ensureSchema();const u=await currentUser(req);if(!u)return json(res,401,{error:'Ka sake shiga account ɗinka.'});
+if(req.query?.operations==='1')return await customerOps(req,res,u);
 if(req.method==='GET'){const rows=await sql`SELECT notifications FROM yarima_app.account_preferences WHERE user_id=${u.id} LIMIT 1`;return json(res,200,{notifications:{...defaults,...(rows[0]?.notifications||{})}});}
 if(req.method!=='POST'){res.setHeader('Allow','GET, POST');return json(res,405,{error:'Method not allowed'});}
 const b=req.body&&typeof req.body==='object'?req.body:{};
