@@ -1,0 +1,15 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {normalizeNigerianPhone,selectedPhoneNumbers,pickContactNumbers} from '../src/phoneContacts.js';
+import {readTheme,saveTheme} from '../src/appearance.js';
+test('local Nigerian mobile number',()=>assert.equal(normalizeNigerianPhone('080 1234 5678'),'08012345678'));
+test('international contact',()=>assert.equal(normalizeNigerianPhone('+234 801 234 5678'),'08012345678'));
+test('international dial prefix',()=>assert.equal(normalizeNigerianPhone('00234 8012345678'),'08012345678'));
+test('international with optional trunk prefix',()=>assert.equal(normalizeNigerianPhone('+234 (0) 801 234 5678'),'08012345678'));
+test('invalid, foreign or short values are rejected',()=>{for(const n of ['+1 5555555555','08012','abc08012345678','081234567890',null]) assert.equal(normalizeNigerianPhone(n),'');});
+test('multiple numbers are validated and deduplicated',()=>assert.deepEqual(selectedPhoneNumbers([{tel:['+234 8012345678','08012345678','07012345678','123']}]),['08012345678','07012345678']));
+test('picker asks only for selected contact telephone data',async()=>{const x=await pickContactNumbers({select:async(fields,opts)=>{assert.deepEqual(fields,['tel']);assert.deepEqual(opts,{multiple:false});return [{tel:['+234 8012345678']}];}});assert.deepEqual(x,{status:'selected',numbers:['08012345678']});});
+test('unavailable browser or insecure context',async()=>{assert.equal((await pickContactNumbers(undefined)).status,'unsupported');assert.equal((await pickContactNumbers({select:()=>{throw Error('must not call');}},false)).status,'unsupported');});
+test('empty and cancelled selections do not alter recipient',async()=>{assert.equal((await pickContactNumbers({select:async()=>[]})).status,'cancelled');assert.equal((await pickContactNumbers({select:async()=>{throw {name:'AbortError'};}})).status,'cancelled');});
+test('denied permission or invalid contact safely falls back',async()=>{assert.equal((await pickContactNumbers({select:async()=>{throw {name:'NotAllowedError'};}})).status,'unavailable');assert.equal((await pickContactNumbers({select:async()=>[{tel:['123']}]})).status,'invalid');});
+test('theme saves preference and restores across visits',()=>{const entries=new Map();globalThis.localStorage={getItem:k=>entries.get(k),setItem:(k,v)=>entries.set(k,v)};assert.equal(readTheme(),'light');saveTheme('dark');assert.equal(readTheme(),'dark');saveTheme('light');assert.equal(readTheme(),'light');delete globalThis.localStorage;assert.equal(readTheme(),'light');});
