@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.alyarimasub.app.test",
+      "sha256_cert_fingerprints": [
+        "3C:0D:7F:57:FE:C3:56:13:D4:1A:03:C5:3C:7E:5F:02:56:9B:C2:C4:0A:C6:EF:D7:13:D3:0D:73:38:75:A7:15"
+      ]
+    }
+  }
+]
