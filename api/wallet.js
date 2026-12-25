@@ -7,6 +7,21 @@ const allowed=adminEmail?String(u.email||'').trim().toLowerCase()===adminEmail:(
 if(!allowed)return json(res,403,{error:'You do not have admin access.'});
   const section=String(req.query?.section||'overview');
   if(section==='analytics')return await report(req,res,u.id,true);
+  if(section==='control'){
+   const [events,audit]=await Promise.all([
+    sql`SELECT * FROM (
+      SELECT 'New user' AS kind,COALESCE(full_name,username,'User') AS detail,'info' AS level,created_at FROM yarima_app.users
+      UNION ALL
+      SELECT 'New order' AS kind,COALESCE(service_type,'Service')||' · '||COALESCE(network,'') AS detail,'info' AS level,created_at FROM yarima_app.orders
+      UNION ALL
+      SELECT 'Failed transaction' AS kind,COALESCE(reference,'Transaction') AS detail,'warning' AS level,created_at FROM yarima_app.transactions WHERE status='failed'
+      UNION ALL
+      SELECT 'Pending transaction' AS kind,COALESCE(reference,'Transaction') AS detail,'warning' AS level,created_at FROM yarima_app.transactions WHERE status='pending'
+    ) activity ORDER BY created_at DESC LIMIT 30`,
+    sql`SELECT a.action,a.created_at,u.username FROM yarima_app.audit_logs a LEFT JOIN yarima_app.users u ON u.id=a.user_id ORDER BY a.created_at DESC LIMIT 20`
+   ]);
+   return json(res,200,{events,audit});
+  }
   if(section==='overview'){
    const [users,wallets,tx,orders]=await Promise.all([
     sql`SELECT COUNT(*)::int AS total,COUNT(*) FILTER (WHERE status='active')::int AS active FROM yarima_app.users`,
