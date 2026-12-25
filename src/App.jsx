@@ -7,6 +7,7 @@ import ReceiptShare,{receiptStatus} from './ReceiptShare.jsx';
 import Report from './Report.jsx';
 import BillCheckout from './BillCheckout.jsx';
 import Developer from './Developer.jsx';
+import Admin from './Admin.jsx';
 import React, { useEffect, useMemo, useState } from 'react';
 import AuthGate from './AuthGate.jsx';
 import {startRegistration,startAuthentication,browserSupportsWebAuthn} from '@simplewebauthn/browser';
@@ -89,6 +90,7 @@ function App(){
  useEffect(()=>{if(page!=='Profile')return;let active=true;(async()=>{try{const r=await fetch('/api/account',{credentials:'same-origin'});if(r.ok){const d=await r.json();if(active)setNotificationPrefs({transactions:true,security:true,promotions:false,...d.notifications});}}catch(e){console.error('Could not load notification preferences',e);}})();return()=>{active=false;}},[page]);
  useEffect(()=>{if(page!=='Home')return;const timer=setInterval(()=>setPromoIndex(i=>(i+1)%3),3000);return()=>clearInterval(timer)},[page]);
  const signOut=async()=>{sessionStorage.removeItem('yr_unlocked_user');setPinUnlocked(false);try{await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({action:'logout'})});}finally{setUser(null);setBalance(0);setTx([]);setPage('Home');}};
+ if(window.location.pathname === '/admin')return <Admin/>;
  if(authLoading)return <main className="auth-loading"><img src="/logo.svg" alt=""/><p>Loading your secure account…</p></main>;
  const surface=authSurface({user,publicAuthMode,nativeEntry});
  if(surface==='landing')return <Landing onLogin={()=>setPublicAuthMode('login')} onRegister={()=>setPublicAuthMode('register')}/>;
