@@ -1,8 +1,10 @@
 import {report} from '../lib/reports.js';
 import {sql,ensureSchema,json,currentUser} from '../lib/db.js';
 export default async function handler(req,res){try{await ensureSchema();if(req.method!=='GET'){res.setHeader('Allow','GET');return json(res,405,{error:'Method not allowed'});}const u=await currentUser(req);if(!u)return json(res,401,{error:'Please sign in.'});if(req.query?.admin==='1'){
+const adminEmail=String(process.env.YARIMA_ADMIN_EMAIL||'').trim().toLowerCase();
 const adminId=String(process.env.YARIMA_ADMIN_USER_ID||'').trim().toLowerCase();
-if(!adminId||String(u.id).toLowerCase()!==adminId)return json(res,403,{error:'You do not have admin access.'});
+const allowed=adminEmail?String(u.email||'').trim().toLowerCase()===adminEmail:(adminId&&String(u.id).toLowerCase()===adminId);
+if(!allowed)return json(res,403,{error:'You do not have admin access.'});
   const section=String(req.query?.section||'overview');
   if(section==='analytics')return await report(req,res,u.id,true);
   if(section==='overview'){
