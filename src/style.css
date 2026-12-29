@@ -2001,3 +2001,84 @@ button,input,select,textarea{font:inherit}button{transition:background-color .16
 .yr-added-service .safe-note{line-height:1.5;text-align:center}
 .app-shell:has(.yr-added-service) footer{background:#fff!important;color:#64748b!important}
 @media(max-width:650px){.yr-added-service form{gap:9px}.yr-added-service .field-label{font-size:10px}.yr-added-service select,.yr-added-service textarea{font-size:14px;min-height:46px}.yr-added-service .bill-back-button{width:100%;justify-content:center}.yr-added-service .safe-note{font-size:11px}}
+
+
+/* Modern, consistent data-plan cards */
+.app-shell:has(.data-page-wrap) .data-plan-grid-modern{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:10px!important;
+ width:100%;
+ margin-top:14px;
+}
+.app-shell:has(.data-page-wrap) .data-plan-card-modern{
+ appearance:none;
+ -webkit-appearance:none;
+ box-sizing:border-box;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:flex-start!important;
+ justify-content:flex-start!important;
+ gap:7px!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:142px!important;
+ padding:14px!important;
+ border:1px solid #e3eaf1!important;
+ border-radius:16px!important;
+ background:linear-gradient(160deg,#ffffff 0%,#f8fbfd 100%)!important;
+ box-shadow:0 5px 16px rgba(20,42,67,.07)!important;
+ color:#17263a!important;
+ text-align:left!important;
+ white-space:normal!important;
+ transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.app-shell:has(.data-page-wrap) .data-plan-card-modern:before{display:none!important}
+.app-shell:has(.data-page-wrap) .data-plan-card-modern .plan-size{
+ display:block;
+ max-width:100%;
+ color:#15243a;
+ font-size:19px;
+ font-weight:800;
+ line-height:1.2;
+ letter-spacing:-.35px;
+ overflow-wrap:anywhere;
+}
+.app-shell:has(.data-page-wrap) .data-plan-card-modern .plan-description{
+ display:block;
+ min-height:30px;
+ color:#69788c;
+ font-size:11px;
+ line-height:1.4;
+ overflow-wrap:anywhere;
+}
+.app-shell:has(.data-page-wrap) .data-plan-card-modern strong{
+ display:inline-flex;
+ align-items:center;
+ margin-top:auto!important;
+ padding:7px 10px!important;
+ border-radius:9px!important;
+ background:#e9f8ef!important;
+ color:#087a45!important;
+ font-size:14px!important;
+ font-weight:800;
+ line-height:1.1;
+}
+.app-shell:has(.data-page-wrap) .data-plan-card-modern .plan-validity-label{
+ color:#8995a5;
+ font-size:10px;
+ line-height:1.25;
+}
+.app-shell:has(.data-page-wrap) .data-plan-card-modern.selected{
+ border-color:#0b9d58!important;
+ background:linear-gradient(160deg,#f1fbf5 0%,#ffffff 100%)!important;
+ box-shadow:0 0 0 2px rgba(11,157,88,.12),0 8px 20px rgba(11,157,88,.09)!important;
+ transform:translateY(-1px);
+}
+.app-shell:has(.data-page-wrap) .data-plan-card-modern.selected .plan-size{color:#076b3e}
+@media(max-width:360px){
+ .app-shell:has(.data-page-wrap) .data-plan-grid-modern{gap:7px!important}
+ .app-shell:has(.data-page-wrap) .data-plan-card-modern{min-height:132px!important;padding:11px!important}
+ .app-shell:has(.data-page-wrap) .data-plan-card-modern .plan-size{font-size:17px}
+ .app-shell:has(.data-page-wrap) .data-plan-card-modern strong{font-size:12px!important}
+}
