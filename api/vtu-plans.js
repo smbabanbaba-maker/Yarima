@@ -3,6 +3,7 @@ import {ensureSchema,json,currentUser} from '../lib/db.js';
 const cached=new Map();
 const allowed=new Set(['mtn','airtel','glo','t2mobile','smile']);
 export default async function handler(req,res){
+ if(process.env.VTU_PURCHASES_ENABLED!=='true')return json(res,503,{error:'Data plans are temporarily hidden.',plans:[]});
  if(req.query?.provider==='mele')return meleHandler(req,res);
  if(req.method!=='GET'){res.setHeader('Allow','GET');return json(res,405,{error:'Method not allowed'});}
  try{
