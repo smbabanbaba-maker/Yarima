@@ -2221,3 +2221,220 @@ body{background:var(--yr-canvas);color:var(--yr-ink)}
 #yr-dark-theme .premium-history-row:hover{background:#223149!important}
 #yr-dark-theme .mobile-bottom-nav{background:rgba(20,32,52,.96)!important;border-color:#33435a!important}
 #yr-dark-theme .mobile-bottom-item.active,#yr-dark-theme .mobile-bottom-item.mobile-home-item small{color:#72d6ad!important}
+
+
+/* Complete Fintech Wallet visual system — EL YARIMA SUB */
+.app-shell{
+ --wallet-navy:#092444;
+ --wallet-navy-2:#12385a;
+ --wallet-green:#07965b;
+ --wallet-green-2:#0bb66c;
+ --wallet-mint:#e7f8ef;
+ --wallet-gold:#e9c76b;
+ --wallet-ink:#10243d;
+ --wallet-muted:#7c8999;
+ --wallet-line:#e5ebf1;
+ --wallet-bg:#f4f7fb;
+ background:var(--wallet-bg)!important;
+ color:var(--wallet-ink);
+}
+.app-shell .main-area{background:var(--wallet-bg)}
+.app-shell .content{max-width:1160px}
+.app-shell .page-heading{margin-bottom:22px}
+.app-shell .page-heading h1,.app-shell .page-heading h2{color:var(--wallet-navy);font-weight:850;letter-spacing:-.035em}
+.app-shell .eyebrow,.app-shell .bill-eyebrow,.app-shell .yr-home-section-kicker{color:#a27d2e;font-weight:850;letter-spacing:.16em}
+.app-shell .panel,.app-shell .premium-history-card,.app-shell .wallet-funding-section,.app-shell .wallet-connection-note,.app-shell .profile-details-panel,.app-shell .profile-security-panel,.app-shell .settings-panel,.app-shell .settings-company-card{
+ background:#fff!important;border:1px solid var(--wallet-line)!important;border-radius:22px!important;
+ box-shadow:0 8px 26px rgba(11,35,63,.055)!important;
+}
+.app-shell .btn{border-radius:14px;min-height:48px;font-weight:800}
+.app-shell .btn-primary{background:linear-gradient(120deg,#08a963,#087b50)!important;box-shadow:0 8px 18px rgba(8,150,91,.17)!important}
+.app-shell .btn-gold{background:linear-gradient(120deg,#f2d98e,#e4bd57)!important;color:#132b49!important}
+.app-shell .input-wrap{border:1px solid #dce5ed!important;border-radius:15px!important;min-height:56px;background:#fff!important}
+.app-shell .input-wrap:focus-within{border-color:#0a9c61!important;box-shadow:0 0 0 4px rgba(10,156,97,.09)!important}
+.app-shell .field-label{font-size:10px!important;letter-spacing:.14em!important;color:#64748b!important;font-weight:850!important}
+.app-shell .quick-card,.app-shell .service-tile,.app-shell .vtu-card{border:1px solid var(--wallet-line)!important;border-radius:18px!important;background:#fff!important;box-shadow:0 5px 17px rgba(11,35,63,.045)!important}
+.app-shell .quick-card:hover,.app-shell .service-tile:hover,.app-shell .vtu-card:hover{transform:translateY(-2px);border-color:#b7dfcb!important;box-shadow:0 12px 25px rgba(11,35,63,.085)!important}
+.app-shell .quick-icon,.app-shell .service-icon{border-radius:15px!important;background:#edf8f2!important;color:#078b55!important}
+.app-shell .quick-copy b,.app-shell .service-tile b{color:var(--wallet-navy)!important;font-weight:800}
+.app-shell .section-title h2,.app-shell .section-title h3{font-weight:850;color:var(--wallet-navy)}
+.app-shell .text-link{color:#078b55;font-weight:800}
+.app-shell .yr-feature-banner,.app-shell .welcome-card,.app-shell .balance-card{
+ border-radius:22px!important;overflow:hidden;
+}
+.app-shell .yr-feature-banner{box-shadow:0 10px 25px rgba(9,36,68,.12)}
+.app-shell .mobile-bottom-nav{
+ border:1px solid #e2e9f0!important;border-radius:23px!important;
+ background:rgba(255,255,255,.97)!important;
+ box-shadow:0 12px 34px rgba(9,36,68,.14)!important;
+ backdrop-filter:blur(18px);
+}
+.app-shell .mobile-bottom-item{font-weight:750}
+.app-shell .mobile-bottom-item.active{color:#078b55!important}
+.app-shell .mobile-bottom-item.active:before{background:#dff6e9!important}
+.app-shell .mobile-bottom-item.mobile-home-item .mobile-bottom-icon{
+ background:linear-gradient(145deg,#12385a,#092444)!important;color:#fff!important;
+ border:2px solid #fff!important;box-shadow:0 0 0 2px #e3c56d,0 7px 18px rgba(9,36,68,.2)!important;
+}
+.app-shell .mobile-bottom-item.mobile-home-item small{color:#078b55!important}
+
+/* Wallet — premium balance card, actions and funding directory */
+.app-shell .wallet-premium-page{display:grid;gap:18px;max-width:900px;margin:0 auto}
+.app-shell .wallet-premium-title{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 0}
+.app-shell .wallet-premium-title h2{font-size:clamp(25px,4vw,32px)!important;color:var(--wallet-navy)!important;font-weight:900!important}
+.app-shell .yr-wallet-card{
+ position:relative;isolation:isolate;overflow:hidden;
+ display:flex;align-items:center;justify-content:space-between;gap:18px;
+ min-height:164px;padding:25px 24px!important;
+ border:1px solid rgba(255,255,255,.25)!important;border-radius:23px!important;
+ background:radial-gradient(ellipse at 88% 15%,rgba(12,185,111,.35),transparent 34%),linear-gradient(125deg,#092444 0%,#12385a 58%,#07523f 100%)!important;
+ box-shadow:0 14px 30px rgba(9,36,68,.19)!important;color:#fff!important;
+}
+.app-shell .yr-wallet-card:after{content:"";position:absolute;z-index:-1;width:300px;height:150px;right:-50px;bottom:-100px;border:1px solid rgba(73,224,155,.45);border-radius:50%;box-shadow:0 0 0 18px rgba(73,224,155,.06),0 0 0 38px rgba(73,224,155,.045)}
+.app-shell .yr-wallet-label{display:flex;align-items:center;gap:10px;color:#dbe9f3;font-size:13px;font-weight:750}
+.app-shell .yr-wallet-label button{display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:rgba(255,255,255,.1);color:#fff}
+.app-shell .yr-wallet-card strong{display:block;margin-top:10px;color:#fff;font-size:clamp(29px,5vw,40px);font-weight:900;letter-spacing:-.04em}
+.app-shell .yr-fund{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 18px;border:0;border-radius:14px;background:linear-gradient(120deg,#f3d98f,#e4bd59);color:#102b49;font-weight:900;white-space:nowrap;box-shadow:0 7px 18px rgba(0,0,0,.12)}
+.app-shell .wallet-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px!important}
+.app-shell .wallet-quick-actions button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:104px;padding:15px 8px!important;border:1px solid var(--wallet-line)!important;border-radius:17px!important;background:#fff!important;box-shadow:0 5px 15px rgba(11,35,63,.045)!important}
+.app-shell .wallet-action-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:14px!important;background:#eaf8f0!important;color:#078b55!important}
+.app-shell .wallet-action-icon.history{background:#edf3fc!important;color:#1d548b!important}
+.app-shell .wallet-action-icon.withdraw{background:#fff5e5!important;color:#b87917!important}
+.app-shell .wallet-quick-actions button b{font-size:12px!important;color:#20334b!important;font-weight:850}
+.app-shell .wallet-connection-note{display:flex;align-items:flex-start;gap:12px;padding:17px!important;border-radius:17px!important;background:linear-gradient(120deg,#f2fbf6,#fff)!important}
+.app-shell .wallet-info-icon{display:grid;place-items:center;flex:0 0 40px;height:40px;border-radius:13px;background:#ddf5e7;color:#078b55}
+.app-shell .wallet-connection-note b{display:block;color:#143653;font-size:13px;font-weight:850}
+.app-shell .wallet-connection-note p{margin:5px 0 0;color:#69798c;font-size:11px;line-height:1.55}
+.app-shell .wallet-funding-section{padding:19px!important}
+.app-shell .wallet-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--wallet-line)}
+.app-shell .wallet-section-heading h3{margin:0;color:var(--wallet-navy);font-size:17px;font-weight:900}
+.app-shell .wallet-section-heading p{margin:5px 0 0;color:var(--wallet-muted);font-size:11px;line-height:1.5}
+.app-shell .wallet-section-heading>span{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#eef7f2;color:#078b55;font-weight:900}
+.app-shell .wallet-method-row{display:flex;align-items:center;gap:12px;width:100%;padding:14px 2px!important;border:0;border-bottom:1px solid #edf1f5;background:transparent;text-align:left}
+.app-shell .wallet-method-row:last-child{border-bottom:0}
+.app-shell .wallet-method-icon{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border-radius:14px!important;background:#eef7f2!important;color:#078b55!important}
+.app-shell .wallet-method-icon.card{background:#edf3fc!important;color:#245c9b!important}
+.app-shell .wallet-method-icon.ussd{background:#fff5e5!important;color:#b87917!important}
+.app-shell .wallet-method-copy{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+.app-shell .wallet-method-copy b{font-size:13px;color:#1a2e46;font-weight:850}
+.app-shell .wallet-method-copy small{font-size:10px;color:#8491a1;line-height:1.4}
+.app-shell .wallet-method-status{padding:5px 8px;border-radius:999px;background:#f1f4f7;color:#7b8796;font-size:9px;font-weight:800;white-space:nowrap}
+.app-shell .wallet-method-chevron{color:#9aa6b4}
+
+/* Activity and spending — clean statement-style rows */
+.app-shell .premium-history-page{max-width:900px;margin:0 auto}
+.app-shell .spending-entry{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:17px;padding:13px 15px;border:1px solid #dfe9e5;border-radius:14px;background:#fff;color:#0b8052;font-weight:850;box-shadow:0 4px 12px rgba(11,35,63,.035)}
+.app-shell .premium-history-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:4px 0 18px}
+.app-shell .premium-history-heading h2{margin:5px 0;color:var(--wallet-navy);font-size:clamp(23px,4vw,30px);font-weight:900}
+.app-shell .premium-history-heading p{margin:5px 0 0;color:#7c8999;font-size:12px}
+.app-shell .premium-history-count{padding:7px 10px;border-radius:999px;background:#eaf7f0;color:#08794f;font-size:10px;font-weight:850;white-space:nowrap}
+.app-shell .premium-history-card{border-radius:20px!important;overflow:hidden}
+.app-shell .premium-history-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px!important;background:#fbfcfd;border-bottom:1px solid var(--wallet-line)}
+.app-shell .premium-history-toolbar b{color:#1a2e46;font-size:13px;font-weight:900}
+.app-shell .premium-history-toolbar select{padding:8px 10px;border:1px solid #e1e8ee;border-radius:10px;background:#fff;color:#53647b;font-size:11px}
+.app-shell .premium-history-row{display:flex;align-items:center;gap:12px;width:100%;min-height:82px;padding:14px 17px!important;border:0;border-bottom:1px solid #edf1f5;background:#fff;text-align:left}
+.app-shell .premium-history-row:last-child{border-bottom:0}
+.app-shell .premium-history-row:active{background:#f5faf7}
+.app-shell .premium-history-icon{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border-radius:14px!important;background:#e9f7ef!important;color:#078b55!important}
+.app-shell .premium-history-icon.fund{background:#eaf2fd!important;color:#2763a1!important}
+.app-shell .premium-history-info{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+.app-shell .premium-history-info b{color:#1b2f47;font-size:12px;font-weight:850}
+.app-shell .premium-history-info small{color:#8591a0;font-size:10px;line-height:1.35;overflow-wrap:anywhere}
+.app-shell .premium-history-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;white-space:nowrap}
+.app-shell .premium-history-meta>b{color:#1b2f47;font-size:12px;font-weight:900}
+.app-shell .premium-history-badge{display:inline-flex;align-items:center;gap:4px;padding:5px 8px!important;border-radius:999px!important;font-size:9px;font-weight:850}
+.app-shell .premium-history-badge.success{background:#e6f7ed;color:#07834f}
+.app-shell .premium-history-badge.pending{background:#fff5df;color:#a86a0a}
+.app-shell .premium-history-badge.failed{background:#ffeded;color:#c03c3c}
+.app-shell .premium-history-chevron{flex:0 0 auto;color:#a3adba}
+.app-shell .premium-history-empty{padding:40px 18px;text-align:center;color:#8591a0;font-size:13px}
+
+/* Profile and security */
+.app-shell .profile-premium-layout{display:grid;gap:16px;max-width:900px;margin:0 auto}
+.app-shell .profile-hero-card{position:relative;isolation:isolate;overflow:hidden;padding:22px!important;border-radius:22px!important;background:linear-gradient(125deg,#092444,#12385a 65%,#08704d)!important;box-shadow:0 12px 28px rgba(9,36,68,.16)!important;color:#fff}
+.app-shell .profile-hero-main{display:flex;align-items:center;gap:15px;padding:0!important}
+.app-shell .profile-avatar-premium{display:grid;place-items:center;flex:0 0 62px;width:62px;height:62px;border:2px solid rgba(255,255,255,.65);border-radius:19px;background:rgba(255,255,255,.12)}
+.app-shell .profile-avatar-premium img{width:42px;height:42px;object-fit:contain}
+.app-shell .profile-hero-copy h2{margin:0;color:#fff!important;font-size:20px;font-weight:900}
+.app-shell .profile-hero-copy p{margin:5px 0;color:#c7d8e6;font-size:11px}
+.app-shell .profile-email-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;margin-top:5px;padding:6px 9px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:rgba(255,255,255,.09);color:#eff7ff;font-size:10px;overflow-wrap:anywhere}
+.app-shell .profile-hero-bottom{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:13px;border-top:1px solid rgba(255,255,255,.17);color:#d8e8f2;font-size:10px;font-weight:750}
+.app-shell .profile-hero-bottom>span{display:flex;align-items:center;gap:6px}
+.app-shell .profile-live-dot{width:7px;height:7px;border-radius:50%;background:#36df91;box-shadow:0 0 0 4px rgba(54,223,145,.13)}
+.app-shell .profile-section-heading{display:flex;align-items:center;gap:11px;margin-bottom:17px}
+.app-shell .profile-section-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:13px;background:#eaf7f0;color:#078b55}
+.app-shell .profile-section-heading h2{margin:0;color:#18314b!important;font-size:15px!important;font-weight:900!important}
+.app-shell .profile-section-heading p{margin:4px 0 0;color:#8290a0;font-size:10px}
+.app-shell .profile-edit-btn{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:8px 10px;border:1px solid #dce9e1;border-radius:10px;background:#f5fbf7;color:#08794f;font-size:10px;font-weight:850}
+.app-shell .profile-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.app-shell .profile-info-item{min-width:0;padding:13px;border:1px solid #e8edf2;border-radius:14px;background:#fbfcfd}
+.app-shell .profile-info-item>span{display:block;color:#8995a4;font-size:9px;font-weight:850;letter-spacing:.1em}
+.app-shell .profile-info-item>b{display:block;margin-top:7px;color:#1a2e46;font-size:12px;font-weight:850;overflow-wrap:anywhere}
+.app-shell .profile-info-item small{display:flex;align-items:center;gap:5px;margin-top:6px;color:#8995a4;font-size:9px}
+.app-shell .profile-action-row{display:flex;align-items:center;gap:11px;width:100%;padding:13px 2px!important;border:0;border-bottom:1px solid #edf1f5;background:transparent;text-align:left}
+.app-shell .profile-action-row:last-child{border-bottom:0}
+.app-shell .profile-action-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:13px;background:#edf7f2;color:#078b55}
+.app-shell .profile-action-row>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+.app-shell .profile-action-row b{color:#1b2f47;font-size:12px;font-weight:850}
+.app-shell .profile-action-row small{color:#8491a0;font-size:10px;line-height:1.4}
+.app-shell .profile-status-chip{padding:5px 8px;border-radius:999px;background:#edf7f2;color:#078b55;font-size:9px;font-weight:850}
+.app-shell .profile-account-actions,.app-shell .profile-danger-zone{padding:16px!important;border:1px solid var(--wallet-line);border-radius:17px;background:#fff}
+.app-shell .profile-account-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.app-shell .profile-account-actions>div{display:flex;align-items:center;gap:10px}
+.app-shell .profile-account-actions b,.app-shell .profile-danger-copy b{color:#1b2f47;font-size:12px;font-weight:850}
+.app-shell .profile-account-actions small{display:block;margin-top:4px;color:#8793a2;font-size:10px}
+.app-shell .profile-signout-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 11px;border:1px solid #f0dada;border-radius:10px;background:#fff7f7;color:#b43c3c;font-size:10px;font-weight:850}
+.app-shell .profile-danger-zone{border-color:#f2dada;background:#fffafa}
+.app-shell .profile-danger-copy{display:flex;gap:10px;align-items:flex-start}
+.app-shell .profile-danger-copy p{margin:5px 0 0;color:#8d7777;font-size:10px;line-height:1.5}
+.app-shell .profile-delete-btn{margin-top:13px;padding:9px 12px;border:1px solid #f0dada;border-radius:10px;background:#fff;color:#b43c3c;font-size:10px;font-weight:850}
+
+/* Services directory and spending report consistency */
+.app-shell .yr-report{max-width:900px!important;border:1px solid var(--wallet-line)!important;border-radius:21px!important;background:#fff!important;box-shadow:0 8px 26px rgba(11,35,63,.055)!important;color:#1b2f47!important}
+.app-shell .yr-report h2,.app-shell .yr-report h3{color:var(--wallet-navy)!important;font-weight:900}
+.app-shell .report-tabs button{border-color:#e2e9ef!important;border-radius:12px!important;color:#29415d!important}
+.app-shell .report-tabs button[aria-pressed=true]{background:#0b8755!important;border-color:#0b8755!important;color:#fff!important}
+.app-shell .report-metric,.app-shell .report-row,.app-shell .report-bar,.app-shell .yr-report details,.app-shell .report-highlight{border-color:#e6edf2!important;border-radius:14px!important;background:#fbfcfd!important}
+.app-shell .report-highlight,.app-shell .yr-report details.report-highlight{background:#eff9f3!important}
+.app-shell .yr-smart-copy .shell{background:#f4f7fb}
+.app-shell .yr-smart-copy .panel{border:1px solid var(--wallet-line)!important;border-radius:20px!important;box-shadow:0 8px 24px rgba(11,35,63,.055)!important}
+.app-shell .yr-smart-copy .service,.app-shell .yr-smart-copy .gallerytile,.app-shell .yr-smart-copy .serviceutility{border-radius:15px!important;border:1px solid #e6edf2!important;box-shadow:0 4px 12px rgba(11,35,63,.04)!important}
+.app-shell .yr-smart-copy .service:active,.app-shell .yr-smart-copy .gallerytile:active{transform:scale(.985)}
+.app-shell .yr-smart-copy .wallet,.app-shell .yr-smart-copy .sdwalletcard,.app-shell .yr-smart-copy .walletcta{border-radius:20px!important}
+.app-shell .yr-smart-copy .datafieldlabel{color:#66768a!important;font-weight:850!important;letter-spacing:.12em}
+.app-shell .yr-smart-copy .dataplanheading{color:var(--wallet-navy)!important;font-weight:900!important}
+.app-shell .yr-smart-copy .datatabs button[aria-pressed=true],.app-shell .yr-smart-copy .datatabs .active{background:#0b8755!important;color:#fff!important}
+.app-shell .yr-smart-copy .dataplans>button,.app-shell .yr-smart-copy .dataplans .plan{border-radius:14px!important;border-color:#e3eaf0!important;box-shadow:0 4px 12px rgba(11,35,63,.04)!important}
+.app-shell .yr-smart-copy .notice{border-radius:13px!important}
+@media(max-width:650px){
+ .app-shell .content{padding-left:14px!important;padding-right:14px!important;padding-bottom:100px!important}
+ .app-shell .wallet-premium-page{gap:14px}
+ .app-shell .yr-wallet-card{min-height:145px;padding:19px 17px!important;gap:10px}
+ .app-shell .yr-wallet-card strong{font-size:30px}
+ .app-shell .yr-fund{min-height:45px;padding:0 12px;font-size:12px}
+ .app-shell .wallet-quick-actions button{min-height:92px;padding:12px 5px!important}
+ .app-shell .wallet-quick-actions button b{font-size:10px!important}
+ .app-shell .wallet-funding-section{padding:15px!important}
+ .app-shell .wallet-method-status{display:none}
+ .app-shell .premium-history-heading{align-items:flex-start;flex-direction:column}
+ .app-shell .premium-history-row{gap:8px;padding:12px 10px!important;min-height:76px}
+ .app-shell .premium-history-icon{flex-basis:37px;width:37px;height:37px}
+ .app-shell .premium-history-info b{font-size:11px}
+ .app-shell .premium-history-info small{font-size:9px}
+ .app-shell .premium-history-meta>b{font-size:10px}
+ .app-shell .premium-history-badge{font-size:8px;padding:4px 6px!important}
+ .app-shell .profile-hero-card{padding:17px!important}
+ .app-shell .profile-info-grid{grid-template-columns:1fr 1fr}
+ .app-shell .profile-info-item{padding:10px}
+ .app-shell .profile-info-item>b{font-size:11px}
+ .app-shell .profile-account-actions{align-items:flex-start;flex-direction:column}
+ .app-shell .profile-signout-btn{align-self:flex-end}
+}
+@media(max-width:360px){
+ .app-shell .yr-wallet-card{align-items:flex-start;flex-direction:column}
+ .app-shell .yr-fund{align-self:flex-end}
+ .app-shell .wallet-quick-actions{gap:6px!important}
+ .app-shell .wallet-quick-actions button b{font-size:9px!important}
+ .app-shell .premium-history-meta{white-space:normal}
+ .app-shell .premium-history-badge{max-width:82px}
+}
