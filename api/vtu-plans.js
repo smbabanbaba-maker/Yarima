@@ -23,8 +23,9 @@ export default async function handler(req,res){
   }catch(e){console.error('Ulamadata plan catalogue error',e?.name==='AbortError'?'timeout':'request_error');return json(res,503,{error:e?.name==='AbortError'?'Ulamadata plan request timed out.':'Unable to load Ulamadata plans right now.',plans:[]});}
  }
 
- if(process.env.VTU_PURCHASES_ENABLED!=='true')return json(res,503,{error:'Data plans are temporarily hidden.',plans:[]});
+ // MELE is the only enabled data catalogue; keep it independent of the legacy VTU switch.
  if(req.query?.provider==='mele')return meleHandler(req,res);
+ if(process.env.VTU_PURCHASES_ENABLED!=='true')return json(res,503,{error:'Data plans are temporarily hidden.',plans:[]});
  if(req.method!=='GET'){res.setHeader('Allow','GET');return json(res,405,{error:'Method not allowed'});}
  try{
   await ensureSchema();if(!await currentUser(req))return json(res,401,{error:'Please sign in.'});
