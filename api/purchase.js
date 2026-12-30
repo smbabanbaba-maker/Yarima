@@ -33,7 +33,8 @@ export default async function handler(req,res){
  if(req.method!=='POST'){res.setHeader('Allow','GET, POST');return json(res,405,{error:'Method not allowed'});}
  const mele=req.body?.kind==='data'&&/^mele:[0-9]+$/.test(req.body?.variationCode||'');
  const provider=mele?'MELE':'VTU.ng';
- if(process.env.VTU_PURCHASES_ENABLED!=='true')return json(res,503,{error:'Purchases are temporarily unavailable. No wallet debit was made.'});
+ // Only MELE data purchases bypass the legacy VTU purchase switch.
+ if(!mele&&process.env.VTU_PURCHASES_ENABLED!=='true')return json(res,503,{error:'Purchases are temporarily unavailable. No wallet debit was made.'});
  const origin=String(req.headers.origin||'');
  try{if(!developer&&(!origin||new URL(origin).host!==req.headers.host||new URL(origin).protocol!=='https:'))return json(res,403,{error:'Invalid origin'});}catch{return json(res,403,{error:'Invalid origin'});}
  if(developer&&!req.body?.requestId)return json(res,400,{error:'A UUID requestId is required'});
