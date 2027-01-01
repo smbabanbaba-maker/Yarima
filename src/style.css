@@ -2594,3 +2594,55 @@ body{background:var(--yr-canvas);color:var(--yr-ink)}
  #yr-dark-theme :is(.quick-card,.service-tile,.data-plan-card-modern,.wallet-quick-actions button,.premium-history-row,.profile-action-row){transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
  #yr-dark-theme :is(.quick-card,.service-tile,.data-plan-card-modern):active{transform:scale(.98)}
 }
+
+
+/* EL SAYYEED-inspired compact wallet hero, preserving EL YARIMA navy and gold. */
+.app-shell .yr-wallet-card{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:15px!important;
+ min-height:0!important;padding:20px 22px!important;border:1px solid rgba(220,190,111,.55)!important;
+ border-radius:22px!important;
+ background:radial-gradient(ellipse at 92% 8%,rgba(33,128,190,.48),transparent 42%),linear-gradient(118deg,#06162f 0%,#0a2b55 55%,#124b78 100%)!important;
+ box-shadow:0 15px 34px rgba(5,24,48,.2),inset 0 1px 0 rgba(255,255,255,.1)!important;
+}
+.app-shell .yr-wallet-card:before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;left:-12%;right:-8%;bottom:-76px;height:125px;
+ border:1px solid rgba(245,215,143,.72);border-radius:50%;
+ box-shadow:0 -10px 0 -9px rgba(255,255,255,.55),0 -22px 0 -21px rgba(242,214,139,.45),0 0 0 15px rgba(242,214,139,.055);
+ transform:rotate(-4deg);animation:yrHeroWave 10s ease-in-out infinite alternate;
+}
+.app-shell .yr-wallet-card:after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;right:-70px;top:-125px;width:250px;height:250px;
+ border:1px solid rgba(255,255,255,.14);border-radius:50%;
+ box-shadow:0 0 0 18px rgba(255,255,255,.035),0 0 0 38px rgba(242,214,139,.045);
+}
+.app-shell .yr-wallet-orbit{position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(255,255,255,.12);border-radius:50%;transform:rotate(-13deg)}
+.app-shell .yr-wallet-orbit-one{width:420px;height:125px;right:-115px;top:12px;border-color:rgba(242,214,139,.42)}
+.app-shell .yr-wallet-orbit-two{width:480px;height:155px;right:-140px;top:0;border-color:rgba(255,255,255,.18)}
+.app-shell .yr-wallet-main{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:16px;min-width:0}
+.app-shell .yr-wallet-balance{min-width:0}
+.app-shell .yr-wallet-label{display:flex;align-items:center;gap:8px;color:#e4edf7!important;font-size:12px!important;font-weight:700!important}
+.app-shell .yr-wallet-label button{width:27px!important;height:27px!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:50%!important;background:rgba(255,255,255,.12)!important;color:#fff!important}
+.app-shell .yr-wallet-balance>strong{display:block;margin-top:7px!important;color:#fff!important;font-size:clamp(24px,4.5vw,34px)!important;line-height:1.15!important;font-weight:900!important;letter-spacing:-.7px!important;font-variant-numeric:tabular-nums}
+.app-shell .yr-wallet-bank{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 8px;min-width:0;padding:4px 0 4px 15px;border-left:1px solid rgba(255,255,255,.32)}
+.app-shell .yr-wallet-bank-name{grid-column:1/-1;color:#f5d98a;font-size:11px;font-weight:850;letter-spacing:.2px}
+.app-shell .yr-wallet-bank>small{grid-column:1/-1;color:#f1f5fa;font-size:10px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.app-shell .yr-wallet-bank>b{display:block;min-width:0;color:#fff!important;font-size:clamp(17px,3.4vw,23px)!important;line-height:1.2!important;font-weight:900!important;letter-spacing:.55px!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important;text-shadow:0 1px 8px rgba(0,0,0,.24)}
+.app-shell .yr-wallet-bank>button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:30px;padding:5px 8px;border:1px solid rgba(255,255,255,.7);border-radius:9px;background:rgba(255,255,255,.12);color:#fff;font-size:10px;font-weight:800;cursor:pointer}
+.app-shell .yr-wallet-card .yr-fund{width:100%!important;min-height:42px!important;border:1px solid rgba(255,255,255,.78)!important;border-radius:11px!important;background:linear-gradient(110deg,#fff,#f4e7bf)!important;color:#102b49!important;box-shadow:0 5px 14px rgba(0,0,0,.12)!important}
+@keyframes yrHeroWave{from{transform:translateX(-2%) rotate(-5deg)}to{transform:translateX(3%) rotate(-2deg)}}
+@media(max-width:650px){
+ .app-shell .yr-wallet-card{padding:16px 14px!important;border-radius:17px!important;gap:12px!important}
+ .app-shell .yr-wallet-main{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:8px!important}
+ .app-shell .yr-wallet-bank{padding-left:9px!important;gap:3px 5px!important}
+ .app-shell .yr-wallet-bank>b{font-size:clamp(14px,4vw,19px)!important;letter-spacing:.15px!important}
+ .app-shell .yr-wallet-bank>button{padding:5px 6px!important;font-size:9px!important}
+ .app-shell .yr-wallet-balance>strong{font-size:clamp(21px,5vw,28px)!important}
+}
+@media(max-width:360px){
+ .app-shell .yr-wallet-card{padding:13px 10px!important}
+ .app-shell .yr-wallet-main{gap:5px!important}
+ .app-shell .yr-wallet-bank{padding-left:6px!important}
+ .app-shell .yr-wallet-bank>b{font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){.app-shell .yr-wallet-card:before{animation:none!important}}
