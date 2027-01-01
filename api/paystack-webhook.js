@@ -28,9 +28,9 @@ export default async function handler(req,res){
  if(event?.data?.authorization?.channel==='dedicated_nuban'){
   let verifiedDva;
   try{const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),9000);try{const response=await fetch('https://api.paystack.co/transaction/verify/'+encodeURIComponent(ref),{headers:{Authorization:'Bearer '+secret,Accept:'application/json'},signal:controller.signal});if(!response.ok)throw Error('verification_failed');const result=await response.json();verifiedDva=result?.data;}finally{clearTimeout(timer)}}catch(e){return json(res,503,{error:'Verification temporarily unavailable'});}
-  if(verifiedDva?.status!=='success'||verifiedDva?.reference!==ref||verifiedDva?.currency!=='NGN'||!Number.isSafeInteger(verifiedDva?.amount)||verifiedDva.amount<=0)return json(res,200,{ok:true,ignored:true});
+  if(verifiedDva?.domain!=='live'||verifiedDva?.status!=='success'||verifiedDva?.reference!==ref||verifiedDva?.currency!=='NGN'||verifiedDva?.authorization?.channel!=='dedicated_nuban'||!Number.isSafeInteger(verifiedDva?.id)||String(verifiedDva.id)!==String(event?.data?.id)||!Number.isSafeInteger(verifiedDva?.amount)||verifiedDva.amount<=0||Number(event?.data?.amount)!==verifiedDva.amount)return json(res,200,{ok:true,ignored:true});
   const customerCode=String(verifiedDva?.customer?.customer_code||event?.data?.customer?.customer_code||'');
-  const receiver=String(verifiedDva?.authorization?.receiver?.account_number||verifiedDva?.receiver?.account_number||event?.data?.authorization?.receiver?.account_number||'');
+  const receiver=String(verifiedDva?.authorization?.receiver_bank_account_number||verifiedDva?.authorization?.receiver?.account_number||verifiedDva?.receiver?.account_number||event?.data?.authorization?.receiver_bank_account_number||event?.data?.authorization?.receiver?.account_number||'');
   if(!customerCode||!/^\d{10}$/.test(receiver))return json(res,200,{ok:true,ignored:true});
   try{await ensureSchema();await sql`CREATE TABLE IF NOT EXISTS yarima_app.dva_webhook_claims(reference TEXT PRIMARY KEY,user_id UUID NOT NULL REFERENCES yarima_app.users(id),amount_kobo BIGINT NOT NULL,created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
    const result=await sql`
