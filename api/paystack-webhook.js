@@ -41,7 +41,6 @@ export default async function handler(req,res){
    return json(res,200,{ok:true,processed:Number(result[0]?.processed||0)});
   }catch(e){console.error('Titan transfer credit error',e?.name||'Error');return json(res,503,{error:'Unable to record bank transfer'});}
  }
- const ref=String(event?.data?.reference||'');
  if(!/^yrfund_[a-f0-9]{32}$/.test(ref))return json(res,200,{ok:true,ignored:true});
  // Verify directly against Paystack, not just the webhook payload.
  let verified;
