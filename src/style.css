@@ -2910,3 +2910,60 @@ body{background:var(--yr-canvas);color:var(--yr-ink)}
 .yr-wema-consent-agree{display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:linear-gradient(120deg,#08a96b,#087b58);color:#fff}
 .yr-wema-consent-actions button:disabled{opacity:.65;cursor:wait}
 @media(max-width:420px){.yr-wema-consent-card{padding:22px 15px 16px}.yr-wema-consent-actions{grid-template-columns:1fr}.yr-wema-consent-actions button{min-height:46px}}
+
+
+/* Approved EL YARIMA Home: white canvas, original repository logo and mobile-first layout. */
+body,.app-shell{background:#fff!important;color:#071b3a}
+.app-shell .main-area{background:#fff!important}
+.app-shell .content{background:#fff!important}
+.yr-mobile-brand-header{display:none}
+.yr-home-all-services{display:inline-flex;align-items:center;gap:2px;padding:5px 0;border:0;background:transparent;color:#1268c8;font-size:12px;font-weight:800;white-space:nowrap}
+.yr-home-support-row{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:58px;margin:14px 0 22px;padding:0 17px;border:1px solid #e4eaf2;border-radius:17px;background:#fff;color:#102d58;box-shadow:0 5px 16px rgba(7,27,58,.055);cursor:pointer}
+.yr-home-support-row>span{display:flex;align-items:center;gap:11px}
+.yr-home-support-row>span svg{color:#bd8b25}
+.yr-home-support-row b{font-size:13px;font-weight:850}
+@media(max-width:650px){
+ .app-shell{background:#fff!important;padding-bottom:112px!important}
+ .app-shell .main-area{background:#fff!important}
+ .app-shell .content{padding:12px 15px 25px!important;background:#fff!important}
+ .yr-mobile-brand-header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px;margin:-12px -15px 0;padding:12px 18px;background:#fff;border-bottom:1px solid #edf0f4}
+ .yr-mobile-brand-header .brand{display:flex;align-items:center;gap:10px;min-width:0}
+ .yr-mobile-brand-header .brand img{width:52px;height:52px;object-fit:contain}
+ .yr-mobile-brand-header .brand b{display:block;color:#071b3a;font-size:17px;line-height:1.05;font-weight:900;letter-spacing:.35px}
+ .yr-mobile-brand-header .brand span{display:block;margin-top:4px;color:#bd8b25;font-size:10px;letter-spacing:3px;font-weight:900}
+ .yr-mobile-brand-header .yr-theme-toggle{width:43px;height:43px;flex:0 0 43px;border:1px solid #e4eaf2;border-radius:14px;background:#fff;color:#102d58}
+ .yr-appearance-header{display:flex;align-items:center;justify-content:flex-start;margin:17px 0 15px;padding:0 2px}
+ .yr-appearance-header>div>span{font-size:12px;color:#77849a}
+ .yr-appearance-header h1{margin:4px 0 0;color:#071b3a;font-size:25px;line-height:1.15;font-weight:900;letter-spacing:-.7px}
+ .home-hero .balance-card{min-height:0;padding:20px 17px;border-radius:20px}
+ .home-hero .balance-amount{font-size:34px;margin:12px 0 18px}
+ .home-hero .balance-footer{padding-top:12px}
+ .home-quick-section{margin:22px 0 23px!important}
+ .app-shell .home-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .app-shell .home-quick-grid .quick-card{min-height:88px!important;padding:10px!important;border:1px solid #e7ebf1!important;border-radius:17px!important;background:#fff!important;box-shadow:0 4px 14px rgba(7,27,58,.045)!important}
+ .app-shell .home-quick-grid .quick-card .quick-icon{width:48px!important;height:48px!important;margin:0!important;border:1px solid #e2e9f0!important;border-radius:15px!important;background:#eff8f3!important;color:#078b61!important}
+ .app-shell .home-quick-grid .quick-copy b{font-size:10px!important;color:#102d58!important;letter-spacing:0!important}
+ .app-shell .home-services-section{margin-top:18px!important;padding:17px 12px 15px!important;border:1px solid #e8edf3!important;border-radius:21px!important;background:#fff!important;box-shadow:0 5px 18px rgba(7,27,58,.045)!important}
+ .app-shell .home-services-section .section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px!important}
+ .app-shell .home-services-section .section-title h2{font-size:19px!important;color:#071b3a!important}
+ .app-shell .home-services-section .yr-home-section-kicker{color:#bd8b25!important;font-size:9px!important;letter-spacing:1.5px!important}
+ .app-shell .home-services-section .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .app-shell .home-services-section .service-tile{min-height:82px!important;display:flex!important;flex-direction:row!important;justify-content:flex-start!important;gap:10px!important;padding:10px!important;border:1px solid #e7edf3!important;border-radius:15px!important;background:#fff!important;box-shadow:0 3px 10px rgba(7,27,58,.035)!important;text-align:left!important}
+ .app-shell .home-services-section .service-icon{width:40px!important;height:40px!important;flex:0 0 40px!important;border-radius:13px!important;background:#eff8f3!important;color:#078b61!important}
+ .app-shell .home-services-section .service-tile:nth-child(n) .service-icon{background:#eff8f3!important;color:#078b61!important}
+ .app-shell .home-services-section .service-tile b{font-size:9px!important;line-height:1.2!important;color:#102d58!important;white-space:normal!important;text-align:left!important}
+ .app-shell .yr-feature-banner{min-height:205px!important;margin:17px 0 14px!important;border-radius:20px!important}
+ .yr-home-support-row{min-height:55px;margin:12px 0 18px;padding:0 14px;border-radius:15px}
+ .mobile-bottom-nav{left:12px!important;right:12px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;padding:8px 6px 7px!important;border:1px solid #e5eaf0!important;background:rgba(255,255,255,.98)!important;box-shadow:0 8px 28px rgba(7,27,58,.13)!important}
+ .mobile-bottom-item.active{color:#102d58!important}
+ .mobile-bottom-item.mobile-home-item .mobile-bottom-icon{background:linear-gradient(145deg,#102d58,#071b3a)!important;color:#f2d68b!important;border-color:#fff!important;box-shadow:0 0 0 2px #d7a42f,0 5px 14px rgba(7,27,58,.2)!important}
+ .mobile-bottom-item.mobile-home-item small{color:#102d58!important}
+}
+@media(max-width:390px){
+ .yr-mobile-brand-header{padding-left:14px;padding-right:14px}
+ .yr-mobile-brand-header .brand img{width:47px;height:47px}
+ .yr-mobile-brand-header .brand b{font-size:15px}
+ .app-shell .content{padding-left:12px!important;padding-right:12px!important}
+ .app-shell .home-services-section .service-tile{gap:7px!important;padding:8px!important}
+ .app-shell .home-services-section .service-icon{width:35px!important;height:35px!important;flex-basis:35px!important}
+}
