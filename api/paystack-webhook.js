@@ -13,9 +13,15 @@ export default async function handler(req,res){
  let event;try{event=JSON.parse(raw.toString('utf8'))}catch{return json(res,400,{error:'Invalid JSON'})}
  const eventName=String(event?.event||'');
  if(eventName==='dedicatedaccount.assign.success'){
-  const d=event?.data||{}, customerCode=String(d?.customer?.customer_code||d?.customer_code||''), accountNumber=String(d?.account_number||d?.account?.account_number||''), accountName=String(d?.account_name||d?.account?.account_name||''), bankName=String(d?.bank?.name||d?.bank_name||'Wema Bank');
-  if(!customerCode||!/^\d{10}$/.test(accountNumber))return json(res,200,{ok:true,ignored:true});
-  try{await ensureSchema();await sql`UPDATE yarima_app.dedicated_accounts SET account_number=${accountNumber},account_name=${accountName||'Account holder'},bank_name=${bankName},state='ready',paystack_dva_id=${d?.id?String(d.id):null},updated_at=now() WHERE customer_code=${customerCode}`;}catch(e){console.error('Wema DVA success webhook error',e?.name||'Error');return json(res,503,{error:'Unable to record account assignment'});}
+  const d=event?.data||{}, dva=d?.dedicated_account||d?.account||{}, customerCode=String(d?.customer?.customer_code||d?.customer_code||''), customerEmail=String(d?.customer?.email||d?.email||'').trim().toLowerCase(), accountNumber=String(dva?.account_number||d?.account_number||''), accountName=String(dva?.account_name||d?.account_name||''), bankName=String(dva?.bank?.name||d?.bank?.name||d?.bank_name||'Wema Bank'), dvaId=dva?.id||d?.id;
+  if(!/^\d{10}$/.test(accountNumber)||(!customerCode&&!customerEmail))return json(res,200,{ok:true,ignored:true});
+  try{
+   await ensureSchema();
+   const updated=customerCode
+    ? await sql`UPDATE yarima_app.dedicated_accounts SET customer_code=${customerCode},account_number=${accountNumber},account_name=${accountName||'Account holder'},bank_name=${bankName},state='ready',paystack_dva_id=${dvaId?String(dvaId):null},updated_at=now() WHERE customer_code=${customerCode} RETURNING user_id`
+    : await sql`UPDATE yarima_app.dedicated_accounts a SET account_number=${accountNumber},account_name=${accountName||'Account holder'},bank_name=${bankName},state='ready',paystack_dva_id=${dvaId?String(dvaId):null},updated_at=now() FROM yarima_app.users u WHERE a.user_id=u.id AND lower(u.email)=${customerEmail} AND a.state IN ('pending','review') RETURNING a.user_id`;
+   if(!updated.length){console.error('Wema DVA webhook customer did not match a pending account');return json(res,200,{ok:true,matched:false});}
+  }catch(e){console.error('Wema DVA success webhook error',e?.name||'Error');return json(res,503,{error:'Unable to record account assignment'});}
   return json(res,200,{ok:true,assigned:true});
  }
  if(eventName==='dedicatedaccount.assign.failed'){
