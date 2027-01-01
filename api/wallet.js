@@ -18,7 +18,7 @@ async function wemaAccount(req,res,u){await wemaSchema();if(req.method==='GET'){
    const dva=customer?.dedicated_account||{};
    const slug=String(dva?.bank?.slug||'');
    const number=String(dva?.account_number||'');
-   if(/^\\d{10}$/.test(number)&&slug===WEMA_SLUG&&dva?.active!==false&&dva?.assigned!==false){
+   if(/^\d{10}$/.test(number)&&slug===WEMA_SLUG&&dva?.active!==false&&dva?.assigned!==false){
     await sql`UPDATE yarima_app.dedicated_accounts SET customer_code=COALESCE(customer_code,${customer?.customer_code||null}),account_number=${number},account_name=${String(dva?.account_name||'Account holder')},bank_name='Wema Bank',bank_slug=${WEMA_SLUG},state='ready',paystack_dva_id=${dva?.id?String(dva.id):null},updated_at=now() WHERE user_id=${u.id} AND state IN ('pending','review')`;
     rows=await sql`SELECT state,account_number,account_name,bank_name,bank_slug,customer_code,updated_at FROM yarima_app.dedicated_accounts WHERE user_id=${u.id} LIMIT 1`;a=rows[0];
    }else{
