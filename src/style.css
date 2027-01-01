@@ -2795,3 +2795,13 @@ body{background:var(--yr-canvas);color:var(--yr-ink)}
  .app-shell .yr-feature-banner{min-height:210px!important}
 }
 @media(prefers-reduced-motion:reduce){.app-shell .home-quick-grid .yr-quick-arrow{transition:none!important}}
+
+
+/* Existing-user Wema enrollment prompt on the Home dashboard. */
+.app-shell .yr-home-wema-invite{display:flex;align-items:center;gap:15px;margin:17px 0 23px;padding:17px 19px;border:1px solid #d8e8e1;border-radius:19px;background:linear-gradient(115deg,#f0fbf5,#fff 70%);box-shadow:0 8px 22px rgba(9,58,42,.055)}
+.app-shell .yr-home-wema-mark{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#0aa66a,#075d49);color:#fff}
+.app-shell .yr-home-wema-copy{flex:1;min-width:0}
+.app-shell .yr-home-wema-copy b{display:block;color:#092b43;font-size:14px;font-weight:900}
+.app-shell .yr-home-wema-copy p{margin:4px 0 0;color:#64778a;font-size:11px;line-height:1.5}
+.app-shell .yr-home-wema-invite>button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:0 15px;border:0;border-radius:12px;background:linear-gradient(120deg,#079a60,#08724e);color:#fff;font-size:11px;font-weight:850;white-space:nowrap}
+@media(max-width:600px){.app-shell .yr-home-wema-invite{align-items:flex-start;gap:10px;padding:13px}.app-shell .yr-home-wema-mark{flex-basis:40px;width:40px;height:40px;border-radius:13px}.app-shell .yr-home-wema-copy b{font-size:12px}.app-shell .yr-home-wema-copy p{font-size:10px}.app-shell .yr-home-wema-invite>button{padding:0 10px;min-height:38px;font-size:10px}}
