@@ -16,7 +16,7 @@ async function passkeyRequest(body){const r=await fetch('/api/account',{method:'
 async function verifyDevice(purpose,purchase){const a=await passkeyRequest({action:'authenticate-options',purpose,purchase});const response=await startAuthentication({optionsJSON:a.options});return passkeyRequest({action:'authenticate-verify',purpose,id:a.id,response});}
 import Landing from './Landing.jsx';
 import CopiedServices, {serviceGroups} from './CopiedServices.tsx';
-import { Activity, ArrowDownLeft, ArrowLeftRight, ArrowRight, Bell, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, Copy, CreditCard, Eye, EyeOff, FileText, Gift, Globe, Headphones, History, House, Lightbulb, Menu, MessageSquare, LayoutGrid, Package, Phone, Plus, Search, Settings, ShieldCheck, Smartphone, Tv, UserRound, Wallet, Wifi, Zap, LogOut, Mail, Lock, Trash2, AlertTriangle, X } from 'lucide-react';
+import { Activity, ArrowDownLeft, ArrowLeftRight, ArrowRight, Bell, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, Copy, CreditCard, Eye, EyeOff, FileText, Gift, Globe, Headphones, History, House, Lightbulb, Landmark, Menu, MessageSquare, LayoutGrid, Package, Phone, Plus, Search, Settings, ShieldCheck, Smartphone, Tv, UserRound, Wallet, Wifi, Zap, LogOut, Mail, Lock, Trash2, AlertTriangle, X } from 'lucide-react';
 
 const networks = [
   {name:'MTN', color:'#ffca05', ink:'#1b1b1b', mark:'MTN'},
