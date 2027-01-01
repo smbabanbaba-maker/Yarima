@@ -9,18 +9,18 @@ async function wemaSchema(){await sql`CREATE TABLE IF NOT EXISTS yarima_app.dedi
 async function reconcileWemaAccount(u,row,secret){
  if(!row||!secret||!/^sk_live_/.test(secret))return row;
  const lookup=String(row.customer_code||u.email||'').trim();if(!lookup)return row;
- const customer=await paystackCall('/customer/'+encodeURIComponent(lookup),secret);
+ let customer;try{customer=await paystackCall('/customer/'+encodeURIComponent(lookup),secret)}catch(e){await sql`UPDATE yarima_app.dedicated_accounts SET updated_at=now() WHERE user_id=${u.id} AND state IN ('pending','review')`;throw e;}
  const a=customer?.dedicated_account;
  const emailMatches=String(customer?.email||'').trim().toLowerCase()===String(u.email||'').trim().toLowerCase();
  const valid=customer?.domain==='live'&&emailMatches&&/^CUS_[A-Za-z0-9]+$/.test(String(customer?.customer_code||''))&&a?.active===true&&a?.assigned===true&&a?.currency==='NGN'&&a?.bank?.slug===WEMA_SLUG&&Number.isSafeInteger(a?.id)&&a.id>0&&/^\d{10}$/.test(String(a?.account_number||''))&&typeof a?.account_name==='string'&&!!a.account_name.trim()&&typeof a?.bank?.name==='string'&&!!a.bank.name.trim();
- if(!valid)return row;
+ if(!valid){await sql`UPDATE yarima_app.dedicated_accounts SET updated_at=now() WHERE user_id=${u.id} AND state IN ('pending','review')`;return row;}
  const updated=await sql`UPDATE yarima_app.dedicated_accounts SET customer_code=${customer.customer_code},account_number=${String(a.account_number)},account_name=${a.account_name.trim()},bank_name=${a.bank.name.trim()},bank_slug=${WEMA_SLUG},state='ready',paystack_dva_id=${String(a.id)},updated_at=now() WHERE user_id=${u.id} AND (customer_code IS NULL OR customer_code=${customer.customer_code}) AND (account_number IS NULL OR account_number=${String(a.account_number)}) RETURNING state,account_number,account_name,bank_name,bank_slug,customer_code,paystack_dva_id`;
  return updated[0]||row;
 }
 async function wemaAccount(req,res,u){await wemaSchema();if(req.method==='GET'){
- const rows=await sql`SELECT state,account_number,account_name,bank_name,bank_slug,customer_code,paystack_dva_id FROM yarima_app.dedicated_accounts WHERE user_id=${u.id} LIMIT 1`;
+ const rows=await sql`SELECT state,account_number,account_name,bank_name,bank_slug,customer_code,paystack_dva_id,updated_at FROM yarima_app.dedicated_accounts WHERE user_id=${u.id} LIMIT 1`;
  let a=rows[0]||null;
- if(a&&a.state!=='ready'){try{a=await reconcileWemaAccount(u,a,process.env.PAYSTACK_SECRET_KEY||'')}catch(e){console.error('Wema account reconciliation pending',e?.name||'Error')}}
+ if(a&&a.state!=='ready'&&(!a.updated_at||Date.now()-new Date(a.updated_at).getTime()>30000)){try{a=await reconcileWemaAccount(u,a,process.env.PAYSTACK_SECRET_KEY||'')}catch(e){console.error('Wema account reconciliation pending',e?.name||'Error')}}
  return json(res,200,{enabled:process.env.PAYSTACK_DVA_ENABLED==='true',account:a?{state:a.state,accountNumber:a.account_number,accountName:a.account_name,bankName:a.bank_name,bankSlug:a.bank_slug}:null,needsPhone:!paystackPhone(u.phone)});}
 if(req.method!=='POST')return json(res,405,{error:'Method not allowed'});
 if(req.body?.action==='sync-wema-customer'){
