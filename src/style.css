@@ -2731,3 +2731,67 @@ body{background:var(--yr-canvas);color:var(--yr-ink)}
  .yr-feature-art{transform:scale(.4)!important;margin-left:-80px!important;margin-right:-120px!important}
 }
 @media(prefers-reduced-motion:reduce){.yr-feature-banner *{scroll-behavior:auto!important}}
+
+
+/* Approved EL YARIMA home concept: bold quick actions, service grid and hero. */
+.app-shell .yr-appearance-header{margin:0 0 18px!important;align-items:center!important}
+.app-shell .yr-appearance-header>div>span{font-size:12px!important;color:#667991!important}
+.app-shell .yr-appearance-header h1{font-size:clamp(27px,3.1vw,36px)!important;letter-spacing:-1.2px!important;color:#071b3a!important}
+.app-shell .home-quick-section{margin:20px 0 25px!important}
+.app-shell .home-quick-section .yr-home-section-heading{margin:0 0 13px!important}
+.app-shell .home-quick-section .yr-home-section-kicker,.app-shell .home-services-section .yr-home-section-kicker{font-size:10px!important;letter-spacing:1.7px!important;color:#a77916!important}
+.app-shell .home-quick-section .yr-home-section-heading h2,.app-shell .home-services-section .yr-home-section-heading h2{font-size:clamp(21px,2vw,25px)!important;letter-spacing:-.65px!important;color:#071b3a!important}
+.app-shell .home-quick-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:13px!important}
+.app-shell .home-quick-grid .quick-card{
+ display:grid!important;grid-template-columns:58px minmax(0,1fr) 20px!important;align-items:center!important;justify-items:stretch!important;gap:12px!important;
+ min-width:0!important;min-height:88px!important;padding:16px 17px!important;border:1px solid #e0e8f2!important;border-radius:20px!important;
+ background:linear-gradient(145deg,#fff,#f8fbff)!important;box-shadow:0 9px 24px rgba(10,38,78,.09)!important;text-align:left!important;
+}
+.app-shell .home-quick-grid .quick-icon{display:grid!important;place-items:center!important;width:56px!important;height:56px!important;border-radius:17px!important;background:linear-gradient(145deg,#04b98a,#07875f)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 7px 15px rgba(0,137,97,.16)!important}
+.app-shell .home-quick-grid .quick-card:nth-child(2) .quick-icon{background:linear-gradient(145deg,#2497ff,#0754dc)!important;box-shadow:0 7px 15px rgba(18,102,222,.18)!important}
+.app-shell .home-quick-grid .quick-card:nth-child(3) .quick-icon{background:linear-gradient(145deg,#9161ff,#4b22d4)!important;box-shadow:0 7px 15px rgba(94,56,221,.2)!important}
+.app-shell .home-quick-grid .quick-card:nth-child(4) .quick-icon{background:linear-gradient(145deg,#ffb52e,#f07808)!important;box-shadow:0 7px 15px rgba(226,128,14,.18)!important}
+.app-shell .home-quick-grid .quick-copy{min-width:0!important}
+.app-shell .home-quick-grid .quick-copy b{font-size:clamp(11px,1vw,14px)!important;letter-spacing:.15px!important;color:#071b3a!important;font-weight:900!important;white-space:nowrap!important}
+.app-shell .home-quick-grid .yr-quick-arrow{color:#0758e8!important;justify-self:end!important;transition:transform .2s ease}
+.app-shell .home-quick-grid .quick-card:hover .yr-quick-arrow{transform:translateX(4px)}
+.app-shell .home-services-section{padding:24px 25px 25px!important;margin:0 0 20px!important;border:1px solid #e0e8f1!important;border-radius:25px!important;background:linear-gradient(145deg,#fff,#fbfcff)!important;box-shadow:0 10px 28px rgba(9,37,77,.07)!important}
+.app-shell .home-services-section .section-title{margin:0 0 15px!important;align-items:center!important}
+.app-shell .home-services-section .yr-home-section-aside{color:#0758e8!important;font-weight:750!important}
+.app-shell .home-services-section .service-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+.app-shell .home-services-section .service-tile{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+ min-width:0!important;min-height:98px!important;padding:12px 8px!important;border:1px solid #e2eaf4!important;border-radius:20px!important;
+ background:linear-gradient(145deg,#fff,#f8faff)!important;box-shadow:0 6px 17px rgba(13,43,86,.07)!important;
+}
+.app-shell .home-services-section .service-icon{display:grid!important;place-items:center!important;width:48px!important;height:48px!important;border-radius:16px!important;background:#dcf8ed!important;color:#00945d!important}
+.app-shell .home-services-section .service-tile:nth-child(2) .service-icon{background:#fff2d9!important;color:#e38a00!important}
+.app-shell .home-services-section .service-tile:nth-child(3) .service-icon{background:#f1e5ff!important;color:#7b2ce0!important}
+.app-shell .home-services-section .service-tile:nth-child(4) .service-icon{background:#e0efff!important;color:#0863db!important}
+.app-shell .home-services-section .service-tile:nth-child(5) .service-icon{background:#dcf8ed!important;color:#078a58!important}
+.app-shell .home-services-section .service-tile:nth-child(6) .service-icon{background:#ffe6f0!important;color:#e11d62!important}
+.app-shell .home-services-section .service-tile:nth-child(7) .service-icon{background:#f0e7ff!important;color:#7226d8!important}
+.app-shell .home-services-section .service-tile:nth-child(8) .service-icon{background:#e0f8fa!important;color:#008a94!important}
+.app-shell .home-services-section .service-tile b{font-size:10px!important;letter-spacing:.2px!important;font-weight:900!important;color:#071b3a!important}
+.app-shell .yr-feature-banner{min-height:280px!important;margin-top:22px!important;margin-bottom:28px!important;border-radius:26px!important}
+.app-shell .yr-feature-content h2{font-size:clamp(30px,3.4vw,46px)!important;max-width:720px!important}
+.app-shell .yr-feature-phone{border-radius:29px!important}
+@media(max-width:900px){
+ .app-shell .home-quick-grid{gap:9px!important}
+ .app-shell .home-quick-grid .quick-card{grid-template-columns:46px minmax(0,1fr) 15px!important;gap:8px!important;padding:12px!important;min-height:78px!important}
+ .app-shell .home-quick-grid .quick-icon{width:44px!important;height:44px!important;border-radius:14px!important}
+ .app-shell .home-services-section{padding:19px!important}
+}
+@media(max-width:650px){
+ .app-shell .home-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .app-shell .home-quick-grid .quick-card{min-height:72px!important;padding:10px!important;grid-template-columns:40px minmax(0,1fr) 15px!important}
+ .app-shell .home-quick-grid .quick-icon{width:39px!important;height:39px!important}
+ .app-shell .home-quick-grid .quick-copy b{font-size:10px!important}
+ .app-shell .home-services-section{padding:16px 12px 14px!important;border-radius:19px!important}
+ .app-shell .home-services-section .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .app-shell .home-services-section .service-tile{min-height:88px!important;border-radius:15px!important}
+ .app-shell .home-services-section .service-icon{width:41px!important;height:41px!important}
+ .app-shell .home-services-section .yr-home-section-aside{font-size:9px!important}
+ .app-shell .yr-feature-banner{min-height:210px!important}
+}
+@media(prefers-reduced-motion:reduce){.app-shell .home-quick-grid .yr-quick-arrow{transition:none!important}}

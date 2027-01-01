@@ -111,7 +111,7 @@ function App(){
    <WalletCard balance={fmt(balance)} visible={showBalance} onToggle={()=>setShowBalance(v=>!v)} onFund={()=>{setShowFund(true);go('Wallet')}} bankAccount={wemaAccount} onCopy={async()=>{try{await navigator.clipboard.writeText(wemaAccount?.accountNumber||'');setNotice('Wema account number copied.')}catch{setNotice('Copy unavailable.')}}}/>
    <section className="quick-section home-quick-section"><div className="yr-home-section-heading"><div><span className="yr-home-section-kicker">FAST ACCESS</span><h2>Quick actions</h2></div></div>
     <div className="quick-grid home-quick-grid">
-     {[{name:'Buy Data',icon:Globe,to:'Buy Data'},{name:'Buy Airtime',icon:Phone,to:'Buy Airtime'},{name:'Transfer',icon:ArrowLeftRight,to:'Transfer'},{name:'Coupons',icon:Gift,to:'Coupons'}].map(q=><button className="quick-card" key={q.name} onClick={()=>q.to==='Coupons'?(setNotice('Coupons will be available soon.'),setPage('Home')):go(q.to)}><span className="quick-icon blue"><q.icon size={23}/></span><span className="quick-copy"><b>{q.name}</b></span></button>)}
+     {[{name:'Buy Data',icon:Globe,to:'Buy Data'},{name:'Buy Airtime',icon:Phone,to:'Buy Airtime'},{name:'Transfer',icon:ArrowLeftRight,to:'Transfer'},{name:'Coupons',icon:Gift,to:'Coupons'}].map(q=><button className="quick-card" key={q.name} onClick={()=>q.to==='Coupons'?(setNotice('Coupons will be available soon.'),setPage('Home')):go(q.to)}><span className="quick-icon blue"><q.icon size={23}/></span><span className="quick-copy"><b>{q.name}</b></span><ArrowRight className="yr-quick-arrow" size={20}/></button>)}
     </div>
    </section>
    <section className="services-section home-services-section">
