@@ -17,16 +17,22 @@ export default async function handler(req,res){
   if(!/^\d{10}$/.test(accountNumber)||(!customerCode&&!customerEmail))return json(res,200,{ok:true,ignored:true});
   try{
    await ensureSchema();
-   const updated=customerCode
-    ? await sql`UPDATE yarima_app.dedicated_accounts SET customer_code=${customerCode},account_number=${accountNumber},account_name=${accountName||'Account holder'},bank_name=${bankName},state='ready',paystack_dva_id=${dvaId?String(dvaId):null},updated_at=now() WHERE customer_code=${customerCode} RETURNING user_id`
-    : await sql`UPDATE yarima_app.dedicated_accounts a SET account_number=${accountNumber},account_name=${accountName||'Account holder'},bank_name=${bankName},state='ready',paystack_dva_id=${dvaId?String(dvaId):null},updated_at=now() FROM yarima_app.users u WHERE a.user_id=u.id AND lower(u.email)=${customerEmail} AND a.state IN ('pending','review') RETURNING a.user_id`;
+   let updated=customerCode
+    ? await sql`UPDATE yarima_app.dedicated_accounts SET customer_code=${customerCode},account_number=${accountNumber},account_name=${accountName||'Account holder'},bank_name=${bankName},bank_slug=${String(dva?.bank?.slug||'wema-bank')},state='ready',paystack_dva_id=${dvaId?String(dvaId):null},updated_at=now() WHERE customer_code=${customerCode} AND state IN ('pending','review') RETURNING user_id`
+    : [];
+   // The assignment-success webhook can arrive before the assign API response
+   // stores customer_code. Fall back to the signed webhook's customer email.
+   if(!updated.length&&customerEmail){
+    updated=await sql`UPDATE yarima_app.dedicated_accounts a SET customer_code=COALESCE(a.customer_code,${customerCode||null}),account_number=${accountNumber},account_name=${accountName||'Account holder'},bank_name=${bankName},bank_slug=${String(dva?.bank?.slug||'wema-bank')},state='ready',paystack_dva_id=${dvaId?String(dvaId):null},updated_at=now() FROM yarima_app.users u WHERE a.user_id=u.id AND lower(u.email)=${customerEmail} AND a.state IN ('pending','review') RETURNING a.user_id`;
+   }
    if(!updated.length){console.error('Wema DVA webhook customer did not match a pending account');return json(res,200,{ok:true,matched:false});}
   }catch(e){console.error('Wema DVA success webhook error',e?.name||'Error');return json(res,503,{error:'Unable to record account assignment'});}
   return json(res,200,{ok:true,assigned:true});
  }
  if(eventName==='dedicatedaccount.assign.failed'){
   const customerCode=String(event?.data?.customer?.customer_code||event?.data?.customer_code||'');
-  if(customerCode)try{await ensureSchema();await sql`UPDATE yarima_app.dedicated_accounts SET state='failed',updated_at=now() WHERE customer_code=${customerCode} AND state='pending'`;}catch(e){return json(res,503,{error:'Unable to record assignment failure'});}
+  const customerEmail=String(event?.data?.customer?.email||event?.data?.email||'').trim().toLowerCase();
+  try{await ensureSchema();if(customerCode)await sql`UPDATE yarima_app.dedicated_accounts SET customer_code=${customerCode},state='failed',updated_at=now() WHERE customer_code=${customerCode} AND state IN ('pending','review')`;if(customerEmail)await sql`UPDATE yarima_app.dedicated_accounts a SET customer_code=COALESCE(a.customer_code,${customerCode||null}),state='failed',updated_at=now() FROM yarima_app.users u WHERE a.user_id=u.id AND lower(u.email)=${customerEmail} AND a.state IN ('pending','review')`;}catch(e){return json(res,503,{error:'Unable to record assignment failure'});}
   return json(res,200,{ok:true,assignmentFailed:true});
  }
  if(eventName!=='charge.success')return json(res,200,{ok:true,ignored:true});
