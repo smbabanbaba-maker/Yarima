@@ -3318,3 +3318,23 @@ body,.app-shell{background:#fff!important;color:#071b3a}
  .app-shell .yr-mobile-brand-header .yr-brand-header-actions{right:10px!important;top:16px!important}
  .app-shell .yr-mobile-brand-header .yr-theme-toggle{width:37px!important;height:37px!important}
 }
+
+
+/* Home greeting row now carries the theme control; no oversized brand banner. */
+@media(max-width:650px){
+ .app-shell .yr-appearance-header{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;width:100%!important;margin:10px 0 17px!important;padding:0 2px!important;
+ }
+ .app-shell .yr-appearance-header>div{min-width:0!important;flex:1 1 auto!important}
+ .app-shell .yr-appearance-header>div>span{display:block!important;font-size:12px!important;color:#7c899b!important;font-weight:600!important}
+ .app-shell .yr-appearance-header h1{
+  margin:4px 0 0!important;font-size:clamp(21px,5.6vw,27px)!important;line-height:1.15!important;
+  color:#071b3a!important;font-weight:900!important;letter-spacing:-.55px!important;overflow-wrap:anywhere!important;
+ }
+ .app-shell .yr-appearance-header .yr-theme-toggle{
+  display:grid!important;place-items:center!important;flex:0 0 43px!important;
+  width:43px!important;height:43px!important;border:1px solid #e1e8f0!important;
+  border-radius:14px!important;background:#f0f4fa!important;color:#082b60!important;
+ }
+}
