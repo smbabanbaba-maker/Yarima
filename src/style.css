@@ -2967,3 +2967,109 @@ body,.app-shell{background:#fff!important;color:#071b3a}
  .app-shell .home-services-section .service-tile{gap:7px!important;padding:8px!important}
  .app-shell .home-services-section .service-icon{width:35px!important;height:35px!important;flex-basis:35px!important}
 }
+
+
+/* Premium EL YARIMA Home palette: navy, gold and white only. */
+@media(max-width:650px){
+ .app-shell .content{background:#f7f9fd!important}
+ .yr-mobile-brand-header{
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
+  min-height:112px;margin:-12px -15px 0;padding:16px 18px 24px;
+  border:0;background:linear-gradient(132deg,#061a3b 0%,#082b60 58%,#0b3974 100%);
+  border-radius:0 0 38px 38px;box-shadow:0 9px 22px rgba(5,25,58,.18);overflow:hidden
+ }
+ .yr-mobile-brand-header:before{
+  content:"";position:absolute;z-index:-1;left:-8%;right:-8%;bottom:-29px;height:48px;
+  border-top:5px solid #e7b63e;border-radius:50% 50% 0 0/100% 100% 0 0;
+  background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0))
+ }
+ .yr-mobile-brand-header:after{
+  content:"";position:absolute;z-index:-1;right:-42px;top:-75px;width:190px;height:190px;
+  border:1px solid rgba(238,190,65,.2);border-radius:50%;box-shadow:0 0 0 18px rgba(255,255,255,.025),0 0 0 38px rgba(255,255,255,.02)
+ }
+ .yr-mobile-brand-header .brand{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0}
+ .yr-mobile-brand-header .brand img{width:66px;height:66px;object-fit:contain;border:2px solid rgba(255,255,255,.85);border-radius:18px;background:#fff;box-shadow:0 5px 16px rgba(0,0,0,.18)}
+ .yr-mobile-brand-header .brand b{display:block;color:#fff;font-size:22px;line-height:1.02;font-weight:950;letter-spacing:.3px}
+ .yr-mobile-brand-header .brand span{display:block;margin-top:5px;color:#f4c34d;font-size:13px;letter-spacing:2.8px;font-weight:950}
+ .yr-mobile-brand-header .yr-brand-header-actions{position:absolute;right:16px;top:18px}
+ .yr-mobile-brand-header .yr-theme-toggle{width:39px;height:39px;border:1px solid rgba(255,255,255,.24);border-radius:50%;background:rgba(255,255,255,.1);color:#fff}
+ .yr-appearance-header{position:relative;display:flex;align-items:center;justify-content:flex-start;margin:15px 0 16px;padding:0 3px 0 49px;min-height:47px}
+ .yr-appearance-header:before{content:"";position:absolute;left:1px;top:1px;width:38px;height:38px;border:2px solid #fff;border-radius:50%;background:linear-gradient(145deg,#0b3974,#061a3b);box-shadow:0 3px 10px rgba(7,27,58,.2)}
+ .yr-appearance-header:after{content:"";position:absolute;left:13px;top:12px;width:14px;height:14px;border:2px solid #fff;border-radius:50%}
+ .yr-appearance-header>div>span{font-size:11px;color:#7788a2;font-weight:700}
+ .yr-appearance-header h1{margin:3px 0 0;color:#071b3a;font-size:23px;line-height:1.15;font-weight:950;letter-spacing:-.5px}
+ .app-shell .yr-wallet-card{
+  position:relative;isolation:isolate;min-height:0;padding:20px 17px 15px!important;gap:16px!important;
+  overflow:hidden;border:1px solid rgba(237,190,64,.65)!important;border-radius:23px!important;
+  background:linear-gradient(132deg,#061a3b 0%,#082b60 58%,#0b3974 100%)!important;
+  box-shadow:0 13px 26px rgba(6,30,68,.2),inset 0 -3px 0 rgba(239,184,49,.8)!important
+ }
+ .app-shell .yr-wallet-card:after{content:"";position:absolute;z-index:-1;left:-8%;right:-8%;bottom:-48px;height:78px;border:2px solid rgba(238,185,52,.75);border-radius:50%;transform:rotate(-3deg)}
+ .app-shell .yr-wallet-card:before{border-color:rgba(255,255,255,.1)!important}
+ .app-shell .yr-wallet-main{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important;gap:9px!important}
+ .app-shell .yr-wallet-label{font-size:12px!important;color:#fff!important}
+ .app-shell .yr-wallet-label button{border:1px solid rgba(245,205,111,.65)!important;background:rgba(255,255,255,.1)!important;color:#f5cf69!important}
+ .app-shell .yr-wallet-balance>strong{font-size:clamp(26px,6.5vw,35px)!important;color:#fff!important}
+ .app-shell .yr-wallet-bank{border-left:1px solid rgba(245,205,111,.5)!important;padding-left:11px!important}
+ .app-shell .yr-wallet-bank-name{color:#f4c34d!important;font-size:12px!important}
+ .app-shell .yr-wallet-bank>small{color:#e9eff9!important}
+ .app-shell .yr-wallet-bank>b{color:#fff!important;font-size:clamp(15px,4vw,21px)!important}
+ .app-shell .yr-wallet-bank>button{border-color:rgba(255,255,255,.65)!important;background:rgba(255,255,255,.1)!important;color:#fff!important}
+ .app-shell .yr-wallet-card .yr-fund{
+  min-height:48px!important;border:1px solid #f8d878!important;border-radius:13px!important;
+  background:linear-gradient(105deg,#fff4ca,#f1c44e)!important;color:#071b3a!important;
+  font-size:14px!important;font-weight:900!important;box-shadow:0 5px 14px rgba(0,0,0,.15)!important
+ }
+ .app-shell .home-quick-section{margin:20px 0 20px!important}
+ .app-shell .home-quick-section .yr-home-section-kicker,.app-shell .home-services-section .yr-home-section-kicker{color:#b48624!important}
+ .app-shell .home-quick-section h2{color:#071b3a!important;font-size:21px!important;font-weight:950!important}
+ .app-shell .home-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .app-shell .home-quick-grid .quick-card{
+  min-height:98px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  padding:11px 7px!important;border:1px solid #e6ebf2!important;border-radius:18px!important;background:#fff!important;
+  box-shadow:0 7px 17px rgba(7,27,58,.07)!important
+ }
+ .app-shell .home-quick-grid .quick-card .quick-icon{
+  width:48px!important;height:48px!important;margin:0!important;border:1px solid #e7c96f!important;border-radius:15px!important;
+  background:linear-gradient(145deg,#fffdf6,#fff3cf)!important;color:#0a326c!important;box-shadow:0 4px 9px rgba(8,37,80,.08)!important
+ }
+ .app-shell .home-quick-grid .quick-card:nth-child(2) .quick-icon,.app-shell .home-quick-grid .quick-card:nth-child(4) .quick-icon{background:linear-gradient(145deg,#f4f7fc,#e9eff9)!important;color:#0a326c!important;border-color:#d7e0ed!important}
+ .app-shell .home-quick-grid .quick-copy b{font-size:11px!important;color:#071b3a!important;font-weight:900!important}
+ .app-shell .home-quick-grid .yr-quick-arrow{display:none!important}
+ .app-shell .home-services-section{
+  margin-top:18px!important;padding:18px 13px 16px!important;border:1px solid #e5eaf1!important;border-radius:22px!important;
+  background:#fff!important;box-shadow:0 8px 22px rgba(7,27,58,.06)!important
+ }
+ .app-shell .home-services-section .section-title h2{font-size:20px!important;color:#071b3a!important;font-weight:950!important}
+ .app-shell .home-services-section .yr-home-all-services{color:#0a4c9d!important;font-size:12px!important;font-weight:900!important}
+ .app-shell .home-services-section .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .app-shell .home-services-section .service-tile{
+  min-height:76px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;
+  padding:10px!important;border:1px solid #e7ebf1!important;border-radius:15px!important;background:linear-gradient(145deg,#fff,#fbfcff)!important;
+  box-shadow:0 4px 12px rgba(7,27,58,.045)!important;text-align:left!important
+ }
+ .app-shell .home-services-section .service-icon{
+  width:42px!important;height:42px!important;flex:0 0 42px!important;border:1px solid #ecd58d!important;border-radius:14px!important;
+  background:linear-gradient(145deg,#fff9e8,#fff0c5)!important;color:#0a326c!important
+ }
+ .app-shell .home-services-section .service-tile:nth-child(even) .service-icon{background:linear-gradient(145deg,#f3f7fc,#e8eef8)!important;border-color:#d7e1ef!important;color:#0a326c!important}
+ .app-shell .home-services-section .service-tile b{font-size:9px!important;line-height:1.2!important;color:#102b50!important;font-weight:900!important;white-space:normal!important;text-align:left!important}
+ .app-shell .yr-feature-banner{min-height:210px!important;margin:18px 0 14px!important;border:1px solid rgba(232,185,61,.55)!important;border-radius:21px!important;box-shadow:0 10px 23px rgba(7,27,58,.12)!important}
+ .yr-home-support-row{min-height:58px;margin:13px 0 22px!important;border:1px solid #e7ebf1!important;background:linear-gradient(110deg,#fff,#f8fafd)!important;color:#071b3a!important;box-shadow:0 6px 17px rgba(7,27,58,.06)!important}
+ .yr-home-support-row>span svg{color:#bd8b25!important}
+ .mobile-bottom-nav{left:12px!important;right:12px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;padding:8px 6px 7px!important;border:1px solid #e5eaf0!important;background:rgba(255,255,255,.98)!important;box-shadow:0 9px 28px rgba(7,27,58,.15)!important}
+ .mobile-bottom-item.active{color:#0a326c!important}
+ .mobile-bottom-item.mobile-home-item .mobile-bottom-icon{background:linear-gradient(145deg,#0b3974,#061a3b)!important;color:#f7d36e!important;border:2px solid #fff!important;box-shadow:0 0 0 3px #e6b63e,0 6px 17px rgba(7,27,58,.22)!important}
+ .mobile-bottom-item.mobile-home-item small{color:#0a326c!important;font-weight:900!important}
+ .app-shell .content{padding-bottom:45px!important}
+}
+@media(max-width:390px){
+ .yr-mobile-brand-header{min-height:102px}
+ .yr-mobile-brand-header .brand img{width:59px;height:59px}
+ .yr-mobile-brand-header .brand b{font-size:19px}
+ .yr-mobile-brand-header .brand span{font-size:11px}
+ .app-shell .yr-wallet-card{padding:17px 12px 14px!important}
+ .app-shell .yr-wallet-main{gap:6px!important}
+ .app-shell .home-services-section .service-tile{gap:7px!important;padding:8px!important}
+ .app-shell .home-services-section .service-icon{width:37px!important;height:37px!important;flex-basis:37px!important}
+}
