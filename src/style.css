@@ -2668,3 +2668,66 @@ body{background:var(--yr-canvas);color:var(--yr-ink)}
 .yr-wema-fund-status .btn{margin-top:6px}
 .yr-wema-fund-modal>.cancel-link{display:block;margin:17px auto 0!important}
 @media(max-width:480px){.yr-wema-fund-modal{padding:25px 17px 20px!important}.yr-wema-fund-details{padding:14px}.yr-wema-fund-number-row{padding:10px}.yr-wema-fund-number-row strong{font-size:19px;letter-spacing:.35px}}
+
+
+/* Featured EL YARIMA home hero — matching the approved navy/gold concept. */
+.yr-feature-banner{
+ position:relative!important;isolation:isolate!important;display:grid!important;
+ grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr)!important;
+ align-items:center!important;min-height:276px!important;overflow:hidden!important;
+ margin:22px 0 30px!important;padding:32px 38px!important;
+ border:1px solid rgba(237,190,75,.9)!important;border-radius:25px!important;
+ background:radial-gradient(ellipse at 83% 48%,rgba(13,109,160,.52),transparent 42%),linear-gradient(112deg,#061a3c 0%,#092958 55%,#0c4267 100%)!important;
+ box-shadow:0 22px 48px rgba(5,26,58,.19),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+.yr-feature-banner:before{
+ content:""!important;position:absolute!important;z-index:0!important;pointer-events:none!important;
+ width:620px!important;height:620px!important;right:-185px!important;top:-370px!important;
+ border:2px solid rgba(239,188,68,.72)!important;border-radius:50%!important;
+ box-shadow:0 0 0 15px rgba(239,188,68,.045),0 0 0 34px rgba(255,255,255,.035)!important;
+}
+.yr-feature-banner:after{
+ content:""!important;position:absolute!important;z-index:0!important;pointer-events:none!important;
+ inset:0!important;width:auto!important;height:auto!important;
+ background:radial-gradient(ellipse at 78% 90%,rgba(244,185,58,.25),transparent 33%),linear-gradient(120deg,transparent 55%,rgba(255,255,255,.035) 100%)!important;
+}
+.yr-feature-content{z-index:2!important;max-width:690px!important}
+.yr-feature-content h2{font-size:clamp(29px,3.15vw,43px)!important;line-height:1.12!important;letter-spacing:-1.15px!important;margin:14px 0 10px!important}
+.yr-feature-content h2 em{color:#ffc52f!important}
+.yr-feature-content p{font-size:13px!important;line-height:1.65!important;color:#e1eaf7!important;max-width:560px!important;margin-bottom:13px!important}
+.yr-feature-label{font-size:10px!important;letter-spacing:1.6px!important;color:#f5d274!important}
+.yr-feature-trust{margin-top:12px!important;color:#d5e2f1!important;font-size:10px!important}
+.yr-feature-art{z-index:2!important;height:250px!important;transform:none!important}
+.yr-feature-orbit{width:380px!important;height:190px!important;border-color:rgba(244,195,81,.55)!important;transform:rotate(-17deg)!important;box-shadow:0 0 0 12px rgba(255,255,255,.025)!important}
+.yr-feature-orbit.orbit-two{width:330px!important;height:150px!important;border-color:rgba(255,255,255,.28)!important}
+.yr-feature-phone{width:170px!important;height:245px!important;transform:rotate(9deg) translateY(8px)!important;background:linear-gradient(155deg,#102d55,#06152e)!important;border:5px solid #d9e4f0!important;box-shadow:18px 22px 40px rgba(0,0,0,.42),0 0 0 2px rgba(241,194,81,.5)!important;color:#fff!important}
+.yr-feature-phone-logo{background:#0b2c58!important;box-shadow:0 0 0 1px rgba(246,202,87,.35)!important}
+.yr-feature-phone-title,.yr-feature-phone-caption{color:#fff!important}
+.yr-feature-phone-caption{opacity:.75!important}
+.yr-feature-phone-services span{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.18)!important;color:#fff!important}
+.yr-feature-phone-action{background:#eabf55!important;color:#082044!important}
+.yr-feature-floating{border:1px solid rgba(255,255,255,.45)!important;border-radius:15px!important;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(236,244,255,.94))!important;box-shadow:0 15px 30px rgba(0,0,0,.27)!important}
+.yr-feature-floating-data{left:2px!important;top:24px!important}
+.yr-feature-floating-secure{right:0!important;bottom:20px!important}
+@media(max-width:850px){
+ .yr-feature-banner{grid-template-columns:minmax(0,1fr) 230px!important;min-height:235px!important;padding:25px!important}
+ .yr-feature-content h2{font-size:29px!important}
+ .yr-feature-art{height:215px!important;transform:scale(.88)!important}
+}
+@media(max-width:650px){
+ .yr-feature-banner{grid-template-columns:minmax(0,1fr) 105px!important;gap:0!important;min-height:210px!important;padding:22px 15px!important;margin:17px 0 23px!important;border-radius:19px!important}
+ .yr-feature-content h2{font-size:22px!important;line-height:1.14!important;letter-spacing:-.55px!important;margin:10px 0 8px!important}
+ .yr-feature-content p{font-size:10px!important;line-height:1.5!important;margin-bottom:8px!important}
+ .yr-feature-label{font-size:8px!important;letter-spacing:1px!important}
+ .yr-feature-trust{font-size:9px!important;line-height:1.35!important;align-items:flex-start!important}
+ .yr-feature-art{height:165px!important;transform:scale(.48)!important;transform-origin:center center!important;margin:0 -105px 0 -65px!important}
+ .yr-feature-floating-data{left:-4px!important;top:14px!important}
+ .yr-feature-floating-secure{right:-5px!important;bottom:12px!important}
+}
+@media(max-width:380px){
+ .yr-feature-banner{grid-template-columns:minmax(0,1fr) 78px!important;padding:19px 12px!important;min-height:195px!important}
+ .yr-feature-content h2{font-size:20px!important}
+ .yr-feature-content p{font-size:9px!important}
+ .yr-feature-art{transform:scale(.4)!important;margin-left:-80px!important;margin-right:-120px!important}
+}
+@media(prefers-reduced-motion:reduce){.yr-feature-banner *{scroll-behavior:auto!important}}
