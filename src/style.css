@@ -3073,3 +3073,34 @@ body,.app-shell{background:#fff!important;color:#071b3a}
  .app-shell .home-services-section .service-tile{gap:7px!important;padding:8px!important}
  .app-shell .home-services-section .service-icon{width:37px!important;height:37px!important;flex-basis:37px!important}
 }
+
+
+/* Mobile: keep all four Home shortcuts in one aligned row. */
+@media(max-width:650px){
+ .app-shell .home-quick-grid{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:7px!important;
+  align-items:stretch!important;
+ }
+ .app-shell .home-quick-grid .quick-card{
+  width:100%!important;min-width:0!important;min-height:84px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:7px!important;padding:8px 3px!important;border-radius:14px!important;
+ }
+ .app-shell .home-quick-grid .quick-card .quick-icon{
+  width:37px!important;height:37px!important;flex:0 0 37px!important;border-radius:12px!important;
+ }
+ .app-shell .home-quick-grid .quick-card .quick-icon svg{width:19px!important;height:19px!important}
+ .app-shell .home-quick-grid .quick-copy{width:100%!important;min-width:0!important;text-align:center!important}
+ .app-shell .home-quick-grid .quick-copy b{
+  display:block!important;font-size:clamp(8px,2.25vw,10px)!important;line-height:1.15!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important;
+ }
+}
+@media(max-width:380px){
+ .app-shell .home-quick-grid{gap:5px!important}
+ .app-shell .home-quick-grid .quick-card{min-height:78px!important;padding:7px 2px!important}
+ .app-shell .home-quick-grid .quick-card .quick-icon{width:33px!important;height:33px!important;flex-basis:33px!important}
+ .app-shell .home-quick-grid .quick-copy b{font-size:8px!important}
+}
