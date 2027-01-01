@@ -47,7 +47,7 @@ if(action==='register'){const fullName=String(b.fullName||'').trim().replace(/\s
 if(fullName.length<2||fullName.length>100)return json(res,400,{error:'Enter your full name.'});
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254)return json(res,400,{error:'Enter a valid email address.'});
 if(!/^[a-z][a-z0-9_]{2,29}$/.test(username))return json(res,400,{error:'Username must be 3-30 characters, start with a letter, and contain only letters, numbers or underscores.'});
-if(phone&&!/^0\d{10}$/.test(phone))return json(res,400,{error:'Phone number must be 11 digits or leave it blank.'});
+if(!/^0[789][01]\d{8}$/.test(phone))return json(res,400,{error:'Enter a valid Nigerian phone number with 11 digits, starting with 070, 080, 081, 090 or 091.'});
 if(!/^[0-9]{6}$/.test(password))return json(res,400,{error:'Password ɗinka ya zama lambobi 6 kawai.'});
 if(!/^\d{4}$/.test(pin))return json(res,400,{error:'Create a 4-digit purchase PIN.'});
 let rows;try{rows=await sql`INSERT INTO yarima_app.users(full_name,email,username,phone,password_hash,pin_hash) VALUES(${fullName},${email},${username},${phone||null},${await hashPassword(password)},${await hashPassword(pin)}) RETURNING id,full_name,email,username,phone,created_at`;}catch(e){if(e.code==='23505')return json(res,409,{error:'An account with that email, username or phone already exists.'});throw e;}
