@@ -3219,3 +3219,39 @@ body,.app-shell{background:#fff!important;color:#071b3a}
  .app-shell .home-services-section .service-tile{min-height:84px!important}
  .app-shell .home-services-section .service-icon{width:35px!important;height:35px!important;flex-basis:35px!important}
 }
+
+
+/* Stable Home: no shortcut strip, no decorative motion, and a clear Wema hero. */
+@media(max-width:650px){
+ .app-shell .yr-wallet-card{
+  min-height:0!important;padding:19px 15px 14px!important;gap:15px!important;
+  overflow:hidden!important;transform:none!important;animation:none!important;
+ }
+ .app-shell .yr-wallet-card .yr-wallet-orbit,
+ .app-shell .yr-feature-banner .yr-feature-orbit,
+ .app-shell .yr-feature-banner .yr-feature-floating{animation:none!important;transition:none!important}
+ .app-shell .yr-wallet-card .yr-wallet-main{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  align-items:center!important;gap:10px!important;
+ }
+ .app-shell .yr-wallet-card .yr-wallet-bank{
+  min-width:0!important;display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;justify-content:center!important;
+  padding-left:11px!important;border-left:1px solid rgba(245,205,111,.55)!important;
+ }
+ .app-shell .yr-wallet-card .yr-wallet-bank-name{font-size:11px!important;font-weight:850!important}
+ .app-shell .yr-wallet-card .yr-wallet-bank>small{font-size:8px!important;line-height:1.2!important;overflow-wrap:anywhere!important}
+ .app-shell .yr-wallet-card .yr-wallet-bank>b{
+  margin-top:3px!important;font-size:clamp(13px,3.7vw,19px)!important;
+  line-height:1.2!important;letter-spacing:.2px!important;white-space:nowrap!important
+ }
+ .app-shell .yr-wallet-card .yr-wallet-bank>button{margin-top:5px!important;min-height:25px!important;padding:3px 8px!important;font-size:9px!important}
+ .app-shell .yr-wallet-card .yr-fund{width:100%!important;min-height:46px!important}
+ .app-shell .content{scroll-behavior:auto!important;overscroll-behavior-y:contain!important}
+ .app-shell .yr-wallet-card,.app-shell .home-services-section,.app-shell .yr-feature-banner,.app-shell .mobile-bottom-nav{
+  animation:none!important;transition:none!important
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .app-shell *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
