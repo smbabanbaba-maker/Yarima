@@ -14,7 +14,7 @@ export default async function handler(req,res){
  const eventName=String(event?.event||'');
  if(eventName==='dedicatedaccount.assign.success'){
   const d=event?.data||{}, customerCode=String(d?.customer?.customer_code||d?.customer_code||''), accountNumber=String(d?.account_number||d?.account?.account_number||''), accountName=String(d?.account_name||d?.account?.account_name||''), bankName=String(d?.bank?.name||d?.bank_name||'Titan Paystack');
-  if(!customerCode||!/^\\d{10}$/.test(accountNumber))return json(res,200,{ok:true,ignored:true});
+  if(!customerCode||!/^\d{10}$/.test(accountNumber))return json(res,200,{ok:true,ignored:true});
   try{await ensureSchema();await sql`UPDATE yarima_app.dedicated_accounts SET account_number=${accountNumber},account_name=${accountName||'Account holder'},bank_name=${bankName},bank_slug='titan-paystack',state='ready',paystack_dva_id=${d?.id?String(d.id):null},updated_at=now() WHERE customer_code=${customerCode} AND bank_slug='titan-paystack'`;}catch(e){console.error('Titan DVA success webhook error',e?.name||'Error');return json(res,503,{error:'Unable to record account assignment'});}
   return json(res,200,{ok:true,assigned:true});
  }
@@ -31,7 +31,7 @@ export default async function handler(req,res){
   if(verifiedDva?.status!=='success'||verifiedDva?.reference!==ref||verifiedDva?.currency!=='NGN'||!Number.isSafeInteger(verifiedDva?.amount)||verifiedDva.amount<=0)return json(res,200,{ok:true,ignored:true});
   const customerCode=String(verifiedDva?.customer?.customer_code||event?.data?.customer?.customer_code||'');
   const receiver=String(verifiedDva?.authorization?.receiver?.account_number||verifiedDva?.receiver?.account_number||event?.data?.authorization?.receiver?.account_number||'');
-  if(!customerCode||!/^\\d{10}$/.test(receiver))return json(res,200,{ok:true,ignored:true});
+  if(!customerCode||!/^\d{10}$/.test(receiver))return json(res,200,{ok:true,ignored:true});
   try{await ensureSchema();await sql`CREATE TABLE IF NOT EXISTS yarima_app.dva_webhook_claims(reference TEXT PRIMARY KEY,user_id UUID NOT NULL REFERENCES yarima_app.users(id),amount_kobo BIGINT NOT NULL,created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
    const result=await sql`
     WITH target AS MATERIALIZED (SELECT a.user_id,w.id AS wallet_id FROM yarima_app.dedicated_accounts a JOIN yarima_app.wallets w ON w.user_id=a.user_id WHERE a.customer_code=${customerCode} AND a.account_number=${receiver} AND a.state='ready' AND w.status='active' FOR UPDATE OF w),
