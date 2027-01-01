@@ -108,7 +108,7 @@ function App(){
   {page==='Home'&&<>
    <div className="yr-appearance-header"><div><span>Welcome back</span><h1>Hi, {(user.fullName||'there').trim().split(/\s+/)[0]||'there'}</h1></div><button type="button" className="yr-theme-toggle" aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'} aria-pressed={theme==='dark'} title={theme==='dark'?'Light mode':'Dark mode'} onClick={toggleTheme}>{theme==='dark'?<Sun size={21}/>:<Moon size={21}/>}</button></div>
    
-   <WalletCard balance={fmt(balance)} visible={showBalance} onToggle={()=>setShowBalance(v=>!v)} onFund={()=>{setShowFund(true);go('Wallet')}} bankAccount={wemaAccount}/>
+   <WalletCard balance={fmt(balance)} visible={showBalance} onToggle={()=>setShowBalance(v=>!v)} onFund={()=>{setShowFund(true);go('Wallet')}} bankAccount={wemaAccount} onCopy={async()=>{try{await navigator.clipboard.writeText(wemaAccount?.accountNumber||'');setNotice('Wema account number copied.')}catch{setNotice('Copy unavailable.')}}}/>
    <section className="quick-section home-quick-section"><div className="yr-home-section-heading"><div><span className="yr-home-section-kicker">FAST ACCESS</span><h2>Quick actions</h2></div></div>
     <div className="quick-grid home-quick-grid">
      {[{name:'Buy Data',icon:Globe,to:'Buy Data'},{name:'Buy Airtime',icon:Phone,to:'Buy Airtime'},{name:'Transfer',icon:ArrowLeftRight,to:'Transfer'},{name:'Coupons',icon:Gift,to:'Coupons'}].map(q=><button className="quick-card" key={q.name} onClick={()=>q.to==='Coupons'?(setNotice('Coupons will be available soon.'),setPage('Home')):go(q.to)}><span className="quick-icon blue"><q.icon size={23}/></span><span className="quick-copy"><b>{q.name}</b></span></button>)}
