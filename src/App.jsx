@@ -111,11 +111,6 @@ function App(){
    <div className="yr-appearance-header"><div><span>Welcome back</span><h1>Hi, {(user.fullName||'there').trim().split(/\s+/)[0]||'there'}</h1></div></div>
    
    <WalletCard balance={fmt(balance)} visible={showBalance} onToggle={()=>setShowBalance(v=>!v)} onFund={()=>{setShowFund(true);go('Wallet')}} bankAccount={wemaAccount} onCopy={async()=>{try{await navigator.clipboard.writeText(wemaAccount?.accountNumber||'');setNotice('Wema account number copied.')}catch{setNotice('Copy unavailable.')}}}/>
-   <section className="quick-section home-quick-section"><div className="yr-home-section-heading"><div><span className="yr-home-section-kicker">FAST ACCESS</span><h2>My shortcuts</h2></div></div>
-    <div className="quick-grid home-quick-grid">
-     {[{name:'My Services',icon:LayoutGrid,to:'VTU Services'},{name:'Transactions',icon:History,to:'Transactions'},{name:'Buy Data',icon:Wifi,to:'Buy Data'},{name:'Wallet',icon:Wallet,to:'Wallet'}].map(q=><button className="quick-card" key={q.name} onClick={()=>go(q.to)}><span className="quick-icon blue"><q.icon size={23}/></span><span className="quick-copy"><b>{q.name}</b></span><ArrowRight className="yr-quick-arrow" size={20}/></button>)}
-    </div>
-   </section>
    <section className="services-section home-services-section">
     <div className="section-title yr-home-section-heading"><div><span className="yr-home-section-kicker">EXPLORE MORE</span><h2>Quick services</h2></div><button type="button" className="yr-home-all-services" onClick={()=>go('VTU Services')}>All services <ChevronRight size={15}/></button></div>
     <div className="service-grid">{extras.map((e,i)=><button key={e.name} className="service-tile" onClick={()=>{if(e.name==='History')go('Transactions');else if(e.name==='Support')setNotice('Support centre is a demo screen. Connect your support channel to enable live help.');else go(({'TV Cable':'TV Cable','Electricity':'Electric','Bulk SMS':'Bulk SMS','Exam Pins':'Exam PIN','Gift Cards':'Gift Cards','More Services':'VTU Services'})[e.name]||'VTU Services')}}><span className="service-icon"><e.icon size={22}/></span><b>{e.name==='Gift Cards'?'Cards':e.name==='More Services'?'More':e.name.toUpperCase()}</b></button>)}</div>

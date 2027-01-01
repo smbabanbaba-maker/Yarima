@@ -1,7 +1,7 @@
 import React from 'react';
 import {Eye,EyeOff,Plus,Copy} from 'lucide-react';
 export default function WalletCard({balance,visible,onToggle,onFund,bankAccount,onCopy}){
- const ready=bankAccount?.state==='ready'&&/^\d{10}$/.test(String(bankAccount?.accountNumber||''));
+ const ready=/^\d{10}$/.test(String(bankAccount?.accountNumber||''));
  return <section className={'yr-wallet-card'+(ready?' yr-wallet-card-with-bank':'')} aria-label="Wallet balance">
   <span className="yr-wallet-orbit yr-wallet-orbit-one" aria-hidden="true"/>
   <span className="yr-wallet-orbit yr-wallet-orbit-two" aria-hidden="true"/>
