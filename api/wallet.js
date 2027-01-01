@@ -5,27 +5,27 @@ const WEMA_SLUG='wema-bank';
 function paystackPhone(value){const d=String(value||'').replace(/\D/g,'');if(/^0[789][01]\d{8}$/.test(d))return '+234'+d.slice(1);if(/^234[789][01]\d{8}$/.test(d))return '+'+d;return '';}
 function nameParts(value){const parts=String(value||'').trim().split(/\s+/);return {first_name:parts.shift()||'',last_name:parts.join(' ')||'Customer'};}
 async function paystackCall(path,secret,options={}){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);try{const response=await fetch('https://api.paystack.co'+path,{...options,headers:{Authorization:'Bearer '+secret,Accept:'application/json','Content-Type':'application/json',...(options.headers||{})},signal:controller.signal});const body=await response.json();if(!response.ok||body?.status!==true)throw Error(body?.message||'Paystack request failed');return body.data;}finally{clearTimeout(timer)}}
-async function wemaSchema(){await sql`CREATE TABLE IF NOT EXISTS yarima_app.dedicated_accounts(id UUID PRIMARY KEY DEFAULT gen_random_uuid(),user_id UUID NOT NULL UNIQUE REFERENCES yarima_app.users(id) ON DELETE CASCADE,customer_code TEXT,account_number TEXT UNIQUE,account_name TEXT,bank_name TEXT,bank_slug TEXT NOT NULL DEFAULT 'wema-bank',state TEXT NOT NULL DEFAULT 'pending' CHECK(state IN('pending','ready','review','failed')),consent_at TIMESTAMPTZ NOT NULL,consent_version TEXT NOT NULL DEFAULT '2027-01',paystack_dva_id TEXT,created_at TIMESTAMPTZ NOT NULL DEFAULT now(),updated_at TIMESTAMPTZ NOT NULL DEFAULT now())`;await sql`CREATE UNIQUE INDEX IF NOT EXISTS yarima_dva_customer_code_unique_idx ON yarima_app.dedicated_accounts(customer_code) WHERE customer_code IS NOT NULL`;await sql`CREATE TABLE IF NOT EXISTS yarima_app.dva_webhook_claims(reference TEXT PRIMARY KEY,user_id UUID NOT NULL REFERENCES yarima_app.users(id),amount_kobo BIGINT NOT NULL,created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;}
+async function wemaSchema(){await sql`CREATE TABLE IF NOT EXISTS yarima_app.dedicated_accounts(id UUID PRIMARY KEY DEFAULT gen_random_uuid(),user_id UUID NOT NULL UNIQUE REFERENCES yarima_app.users(id) ON DELETE CASCADE,customer_code TEXT,account_number TEXT UNIQUE,account_name TEXT,bank_name TEXT,bank_slug TEXT NOT NULL DEFAULT 'wema-bank',state TEXT NOT NULL DEFAULT 'pending' CHECK(state IN('pending','ready','review','failed')),consent_at TIMESTAMPTZ NOT NULL,consent_version TEXT NOT NULL DEFAULT '2027-01',paystack_dva_id TEXT,created_at TIMESTAMPTZ NOT NULL DEFAULT now(),updated_at TIMESTAMPTZ NOT NULL DEFAULT now())`;await sql`ALTER TABLE yarima_app.dedicated_accounts ADD COLUMN IF NOT EXISTS last_reconciled_at TIMESTAMPTZ`;await sql`CREATE UNIQUE INDEX IF NOT EXISTS yarima_dva_customer_code_unique_idx ON yarima_app.dedicated_accounts(customer_code) WHERE customer_code IS NOT NULL`;await sql`CREATE TABLE IF NOT EXISTS yarima_app.dva_webhook_claims(reference TEXT PRIMARY KEY,user_id UUID NOT NULL REFERENCES yarima_app.users(id),amount_kobo BIGINT NOT NULL,created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;}
 async function wemaAccount(req,res,u){await wemaSchema();if(req.method==='GET'){
  const enabled=process.env.PAYSTACK_DVA_ENABLED==='true',secret=process.env.PAYSTACK_SECRET_KEY||'';
- let rows=await sql`SELECT state,account_number,account_name,bank_name,bank_slug,customer_code,updated_at FROM yarima_app.dedicated_accounts WHERE user_id=${u.id} LIMIT 1`;
+ let rows=await sql`SELECT state,account_number,account_name,bank_name,bank_slug,customer_code,updated_at,last_reconciled_at FROM yarima_app.dedicated_accounts WHERE user_id=${u.id} LIMIT 1`;
  let a=rows[0];
  // Paystack DVA assignment is asynchronous. Reconcile older pending requests from
  // the customer's Paystack record, but throttle lookups to avoid repeated API calls.
- if(a&&['pending','review'].includes(a.state)&&enabled&&/^sk_live_/.test(secret)&&Date.now()-new Date(a.updated_at).getTime()>5*60*1000){
+ if(a&&['pending','review'].includes(a.state)&&enabled&&/^sk_live_/.test(secret)&&(!a.last_reconciled_at||Date.now()-new Date(a.last_reconciled_at).getTime()>5*60*1000)){
   try{
    const customer=await paystackCall('/customer/'+encodeURIComponent(a.customer_code||u.email),secret);
    const dva=customer?.dedicated_account||{};
    const slug=String(dva?.bank?.slug||'');
    const number=String(dva?.account_number||'');
    if(/^\d{10}$/.test(number)&&slug===WEMA_SLUG&&dva?.active!==false&&dva?.assigned!==false){
-    await sql`UPDATE yarima_app.dedicated_accounts SET customer_code=COALESCE(customer_code,${customer?.customer_code||null}),account_number=${number},account_name=${String(dva?.account_name||'Account holder')},bank_name='Wema Bank',bank_slug=${WEMA_SLUG},state='ready',paystack_dva_id=${dva?.id?String(dva.id):null},updated_at=now() WHERE user_id=${u.id} AND state IN ('pending','review')`;
-    rows=await sql`SELECT state,account_number,account_name,bank_name,bank_slug,customer_code,updated_at FROM yarima_app.dedicated_accounts WHERE user_id=${u.id} LIMIT 1`;a=rows[0];
+    await sql`UPDATE yarima_app.dedicated_accounts SET customer_code=COALESCE(customer_code,${customer?.customer_code||null}),account_number=${number},account_name=${String(dva?.account_name||'Account holder')},bank_name='Wema Bank',bank_slug=${WEMA_SLUG},state='ready',paystack_dva_id=${dva?.id?String(dva.id):null},updated_at=now(),last_reconciled_at=now() WHERE user_id=${u.id} AND state IN ('pending','review')`;
+    rows=await sql`SELECT state,account_number,account_name,bank_name,bank_slug,customer_code,updated_at,last_reconciled_at FROM yarima_app.dedicated_accounts WHERE user_id=${u.id} LIMIT 1`;a=rows[0];
    }else{
-    await sql`UPDATE yarima_app.dedicated_accounts SET updated_at=now() WHERE user_id=${u.id} AND state IN ('pending','review')`;
+    await sql`UPDATE yarima_app.dedicated_accounts SET last_reconciled_at=now() WHERE user_id=${u.id} AND state IN ('pending','review')`;
    }
   }catch(e){
-   await sql`UPDATE yarima_app.dedicated_accounts SET updated_at=now() WHERE user_id=${u.id} AND state IN ('pending','review')`;
+   await sql`UPDATE yarima_app.dedicated_accounts SET last_reconciled_at=now() WHERE user_id=${u.id} AND state IN ('pending','review')`;
    console.error('Wema customer reconciliation deferred',e?.name||'Error');
   }
  }
