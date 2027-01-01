@@ -2892,3 +2892,21 @@ body{background:var(--yr-canvas);color:var(--yr-ink)}
  .app-shell .home-services-section .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
  .app-shell .home-services-section .service-tile{min-height:82px!important}
 }
+
+/* Mobile-safe Wema consent: use an in-app confirmation instead of window.confirm,
+   which may not display reliably inside Android WebViews. */
+.modal-backdrop{touch-action:pan-y;overscroll-behavior:contain}
+.modal-backdrop .modal{max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.modal-backdrop button{touch-action:manipulation;pointer-events:auto}
+.yr-wema-fund-status .btn{position:relative;z-index:2;min-height:48px;touch-action:manipulation;pointer-events:auto}
+.yr-wema-consent{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:16px;background:rgba(5,19,39,.64);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);touch-action:pan-y}
+.yr-wema-consent-card{width:min(100%,390px);max-height:calc(100dvh - 32px);overflow-y:auto;padding:25px 20px 20px;border:1px solid rgba(211,181,104,.3);border-radius:20px;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.25);text-align:center;-webkit-overflow-scrolling:touch}
+.yr-wema-consent-card .modal-symbol{display:grid;place-items:center}
+.yr-wema-consent-card h3{margin:0 0 10px;color:#102b49;font-size:19px;font-weight:850}
+.yr-wema-consent-card p{margin:0;color:#65758a;font-size:13px;line-height:1.6}
+.yr-wema-consent-actions{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:10px;margin-top:20px}
+.yr-wema-consent-actions button{min-height:48px;padding:10px;border-radius:11px;font-size:12px;font-weight:800;touch-action:manipulation;cursor:pointer}
+.yr-wema-consent-cancel{border:1px solid #dce3eb;background:#fff;color:#53657a}
+.yr-wema-consent-agree{display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:linear-gradient(120deg,#08a96b,#087b58);color:#fff}
+.yr-wema-consent-actions button:disabled{opacity:.65;cursor:wait}
+@media(max-width:420px){.yr-wema-consent-card{padding:22px 15px 16px}.yr-wema-consent-actions{grid-template-columns:1fr}.yr-wema-consent-actions button{min-height:46px}}
