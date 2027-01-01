@@ -11,8 +11,36 @@ export default async function handler(req,res){
  const digest=createHmac('sha512',secret).update(raw).digest('hex');
  if(!/^[a-f0-9]{128}$/i.test(signature)||!timingSafeEqual(Buffer.from(signature,'hex'),Buffer.from(digest,'hex')))return json(res,401,{error:'Invalid signature'});
  let event;try{event=JSON.parse(raw.toString('utf8'))}catch{return json(res,400,{error:'Invalid JSON'})}
- if(event?.event!=='charge.success')return json(res,200,{ok:true,ignored:true});
+ const eventName=String(event?.event||'');
+ if(eventName==='dedicatedaccount.assign.success'){
+  const d=event?.data||{}, customerCode=String(d?.customer?.customer_code||d?.customer_code||''), accountNumber=String(d?.account_number||d?.account?.account_number||''), accountName=String(d?.account_name||d?.account?.account_name||''), bankName=String(d?.bank?.name||d?.bank_name||'Titan Paystack');
+  if(!customerCode||!/^\d{10}$/.test(accountNumber))return json(res,200,{ok:true,ignored:true});
+  try{await ensureSchema();await sql`UPDATE yarima_app.dedicated_accounts SET account_number=${accountNumber},account_name=${accountName||'Account holder'},bank_name=${bankName},bank_slug='titan-paystack',state='ready',paystack_dva_id=${d?.id?String(d.id):null},updated_at=now() WHERE customer_code=${customerCode} AND bank_slug='titan-paystack'`;}catch(e){console.error('Titan DVA success webhook error',e?.name||'Error');return json(res,503,{error:'Unable to record account assignment'});}
+  return json(res,200,{ok:true,assigned:true});
+ }
+ if(eventName==='dedicatedaccount.assign.failed'){
+  const customerCode=String(event?.data?.customer?.customer_code||event?.data?.customer_code||'');
+  if(customerCode)try{await ensureSchema();await sql`UPDATE yarima_app.dedicated_accounts SET state='failed',updated_at=now() WHERE customer_code=${customerCode} AND state='pending'`;}catch(e){return json(res,503,{error:'Unable to record assignment failure'});}
+  return json(res,200,{ok:true,assignmentFailed:true});
+ }
+ if(eventName!=='charge.success')return json(res,200,{ok:true,ignored:true});
  const ref=String(event?.data?.reference||'');
+ if(event?.data?.authorization?.channel==='dedicated_nuban'){
+  let verifiedDva;
+  try{const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),9000);try{const response=await fetch('https://api.paystack.co/transaction/verify/'+encodeURIComponent(ref),{headers:{Authorization:'Bearer '+secret,Accept:'application/json'},signal:controller.signal});if(!response.ok)throw Error('verification_failed');const result=await response.json();verifiedDva=result?.data;}finally{clearTimeout(timer)}}catch(e){return json(res,503,{error:'Verification temporarily unavailable'});}
+  if(verifiedDva?.status!=='success'||verifiedDva?.reference!==ref||verifiedDva?.currency!=='NGN'||!Number.isSafeInteger(verifiedDva?.amount)||verifiedDva.amount<=0)return json(res,200,{ok:true,ignored:true});
+  const customerCode=String(verifiedDva?.customer?.customer_code||event?.data?.customer?.customer_code||'');
+  const receiver=String(verifiedDva?.authorization?.receiver?.account_number||verifiedDva?.receiver?.account_number||event?.data?.authorization?.receiver?.account_number||'');
+  if(!customerCode||!/^\d{10}$/.test(receiver))return json(res,200,{ok:true,ignored:true});
+  try{await ensureSchema();await sql`CREATE TABLE IF NOT EXISTS yarima_app.dva_webhook_claims(reference TEXT PRIMARY KEY,user_id UUID NOT NULL REFERENCES yarima_app.users(id),amount_kobo BIGINT NOT NULL,created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+   const result=await sql`
+    WITH target AS MATERIALIZED (SELECT a.user_id,w.id AS wallet_id FROM yarima_app.dedicated_accounts a JOIN yarima_app.wallets w ON w.user_id=a.user_id WHERE a.customer_code=${customerCode} AND a.account_number=${receiver} AND a.state='ready' AND w.status='active' FOR UPDATE OF w),
+    claim AS (INSERT INTO yarima_app.dva_webhook_claims(reference,user_id,amount_kobo) SELECT ${ref},t.user_id,${verifiedDva.amount} FROM target t ON CONFLICT(reference) DO NOTHING RETURNING user_id,amount_kobo,reference),
+    credit AS (UPDATE yarima_app.wallets w SET balance_kobo=w.balance_kobo+c.amount_kobo,updated_at=now() FROM claim c WHERE w.user_id=c.user_id AND w.status='active' RETURNING w.id AS wallet_id,w.user_id,w.balance_kobo,c.amount_kobo,c.reference),
+    record AS (INSERT INTO yarima_app.transactions(user_id,wallet_id,reference,type,category,amount_kobo,balance_before_kobo,balance_after_kobo,status,description,provider,provider_reference,metadata) SELECT c.user_id,c.wallet_id,'yrdva_'||substr(md5(c.reference),1,32),'credit','wallet_funding',c.amount_kobo,c.balance_kobo-c.amount_kobo,c.balance_kobo,'successful','Titan Paystack bank transfer','Paystack',c.reference,jsonb_build_object('channel','dedicated_nuban','paystack_reference',c.reference) FROM credit c ON CONFLICT(reference) DO NOTHING RETURNING id) SELECT count(*)::int AS processed FROM record`;
+   return json(res,200,{ok:true,processed:Number(result[0]?.processed||0)});
+  }catch(e){console.error('Titan transfer credit error',e?.name||'Error');return json(res,503,{error:'Unable to record bank transfer'});}
+ }
  if(!/^yrfund_[a-f0-9]{32}$/.test(ref))return json(res,200,{ok:true,ignored:true});
  // Verify directly against Paystack, not just the webhook payload.
  let verified;
