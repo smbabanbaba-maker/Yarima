@@ -3255,3 +3255,66 @@ body,.app-shell{background:#fff!important;color:#071b3a}
 @media(prefers-reduced-motion:reduce){
  .app-shell *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+
+/* Premium branded top header matching the approved EL YARIMA Home mockup. */
+@media(max-width:650px){
+ .app-shell .yr-mobile-brand-header{
+  display:flex!important;position:relative!important;isolation:isolate!important;
+  align-items:center!important;justify-content:center!important;
+  min-height:126px!important;margin:-16px -14px 20px!important;
+  padding:17px 76px 25px!important;overflow:hidden!important;
+  border:0!important;border-radius:0 0 34px 34px!important;
+  background:linear-gradient(128deg,#061a3b 0%,#082b60 58%,#0a3974 100%)!important;
+  box-shadow:0 9px 23px rgba(5,25,58,.16)!important;
+ }
+ .app-shell .yr-mobile-brand-header:before{
+  content:""!important;position:absolute!important;z-index:-1!important;
+  left:-7%!important;right:-7%!important;bottom:-26px!important;height:49px!important;
+  border-top:5px solid #e9b936!important;border-radius:50% 50% 0 0/100% 100% 0 0!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),transparent)!important;
+ }
+ .app-shell .yr-mobile-brand-header:after{
+  content:""!important;position:absolute!important;z-index:-1!important;
+  right:-65px!important;top:-90px!important;width:205px!important;height:205px!important;
+  border:1px solid rgba(237,190,65,.22)!important;border-radius:50%!important;
+  box-shadow:0 0 0 18px rgba(255,255,255,.025),0 0 0 38px rgba(255,255,255,.018)!important;
+ }
+ .app-shell .yr-mobile-brand-header .brand{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:12px!important;min-width:0!important;max-width:100%!important;
+ }
+ .app-shell .yr-mobile-brand-header .brand img{
+  width:66px!important;height:66px!important;flex:0 0 66px!important;
+  object-fit:contain!important;border:2px solid rgba(255,255,255,.92)!important;
+  border-radius:17px!important;background:#fff!important;
+  box-shadow:0 5px 15px rgba(0,0,0,.18)!important;
+ }
+ .app-shell .yr-mobile-brand-header .brand b{
+  display:block!important;color:#fff!important;font-size:clamp(17px,5vw,22px)!important;
+  line-height:1.05!important;font-weight:950!important;letter-spacing:.2px!important;
+ }
+ .app-shell .yr-mobile-brand-header .brand span{
+  display:block!important;margin-top:5px!important;color:#f4c34d!important;
+  font-size:clamp(10px,3vw,13px)!important;letter-spacing:2.5px!important;font-weight:950!important;
+ }
+ .app-shell .yr-mobile-brand-header .yr-brand-header-actions{
+  position:absolute!important;right:15px!important;top:22px!important;
+ }
+ .app-shell .yr-mobile-brand-header .yr-theme-toggle{
+  display:grid!important;place-items:center!important;width:43px!important;height:43px!important;
+  border:1px solid rgba(255,255,255,.25)!important;border-radius:50%!important;
+  background:rgba(255,255,255,.1)!important;color:#fff!important;
+ }
+ .app-shell .yr-appearance-header{margin:0 0 17px!important}
+ .app-shell .yr-wallet-card{margin-top:0!important}
+}
+@media(max-width:370px){
+ .app-shell .yr-mobile-brand-header{min-height:112px!important;padding-left:62px!important;padding-right:62px!important}
+ .app-shell .yr-mobile-brand-header .brand{gap:8px!important}
+ .app-shell .yr-mobile-brand-header .brand img{width:55px!important;height:55px!important;flex-basis:55px!important}
+ .app-shell .yr-mobile-brand-header .brand b{font-size:16px!important}
+ .app-shell .yr-mobile-brand-header .brand span{font-size:9px!important;letter-spacing:1.8px!important}
+ .app-shell .yr-mobile-brand-header .yr-brand-header-actions{right:10px!important;top:16px!important}
+ .app-shell .yr-mobile-brand-header .yr-theme-toggle{width:37px!important;height:37px!important}
+}
