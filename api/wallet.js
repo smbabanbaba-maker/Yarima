@@ -12,7 +12,7 @@ async function reconcileWemaAccount(u,row,secret){
  const customer=await paystackCall('/customer/'+encodeURIComponent(lookup),secret);
  const a=customer?.dedicated_account;
  const emailMatches=String(customer?.email||'').trim().toLowerCase()===String(u.email||'').trim().toLowerCase();
- const valid=customer?.domain==='live'&&emailMatches&&/^CUS_[A-Za-z0-9]+$/.test(String(customer?.customer_code||''))&&a?.active===true&&a?.assigned===true&&a?.currency==='NGN'&&a?.bank?.slug===WEMA_SLUG&&Number.isSafeInteger(a?.id)&&a.id>0&&/^\\d{10}$/.test(String(a?.account_number||''))&&typeof a?.account_name==='string'&&!!a.account_name.trim()&&typeof a?.bank?.name==='string'&&!!a.bank.name.trim();
+ const valid=customer?.domain==='live'&&emailMatches&&/^CUS_[A-Za-z0-9]+$/.test(String(customer?.customer_code||''))&&a?.active===true&&a?.assigned===true&&a?.currency==='NGN'&&a?.bank?.slug===WEMA_SLUG&&Number.isSafeInteger(a?.id)&&a.id>0&&/^\d{10}$/.test(String(a?.account_number||''))&&typeof a?.account_name==='string'&&!!a.account_name.trim()&&typeof a?.bank?.name==='string'&&!!a.bank.name.trim();
  if(!valid)return row;
  const updated=await sql`UPDATE yarima_app.dedicated_accounts SET customer_code=${customer.customer_code},account_number=${String(a.account_number)},account_name=${a.account_name.trim()},bank_name=${a.bank.name.trim()},bank_slug=${WEMA_SLUG},state='ready',paystack_dva_id=${String(a.id)},updated_at=now() WHERE user_id=${u.id} AND (customer_code IS NULL OR customer_code=${customer.customer_code}) AND (account_number IS NULL OR account_number=${String(a.account_number)}) RETURNING state,account_number,account_name,bank_name,bank_slug,customer_code,paystack_dva_id`;
  return updated[0]||row;
